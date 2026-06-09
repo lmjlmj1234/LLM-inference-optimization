@@ -1,0 +1,36 @@
+{
+  "framework": "onnxruntime",
+  "model_path": "./hf_models/distilgpt2",
+  "onnx_path": "./quantization/results/distilgpt2_forward_fp32.onnx",
+  "precision_for_torch_reference": "fp32",
+  "prompt": "Hello, I am testing ONNX vs PyTorch forward inference.",
+  "batch_size": 1,
+  "seq_len": 32,
+  "warmup_runs": 20,
+  "test_runs": 100,
+  "torch_version": "2.10.0+cu128",
+  "onnxruntime_version": "1.23.2",
+  "cuda_available": true,
+  "status": "ok",
+  "available_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "requested_provider": "cuda",
+  "session_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "graph_opt_level": "extended",
+  "use_io_binding": true,
+  "include_output_copy_in_latency": true,
+  "avg_latency_sec": 0.0033103391599070163,
+  "min_latency_sec": 0.002697002000786597,
+  "max_latency_sec": 0.00586545900296187,
+  "avg_latency_ms": 3.3103391599070164,
+  "min_latency_ms": 2.697002000786597,
+  "max_latency_ms": 5.86545900296187,
+  "throughput_samples_per_sec": 302.0838505345443,
+  "comparison": null
+}

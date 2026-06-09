@@ -1,0 +1,254 @@
+[0;93m2026-05-14 09:34:19.567777834 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 6 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[0;93m2026-05-14 09:34:25.002224853 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 6 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[1;31m2026-05-14 09:34:25.266735376 [E:onnxruntime:, sequential_executor.cc:572 ExecuteKernel] Non-zero status code returned while running Expand node. Name:'/m/transformer/Expand' Status Message: /m/transformer/Expand: right operand cannot broadcast on dim 2 LeftShape: {1,66}, RightShape: {1,1,65}[m
+[0;93m2026-05-14 09:34:33.559512010 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:33 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-14 09:34:33.559574046 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:33 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-14 09:34:34.288358154 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:34 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-14 09:34:34.288393075 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:34 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-14 09:34:38.730512590 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:38 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-14 09:34:38.730599880 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:38 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-14 09:34:39.422433729 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:39 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-14 09:34:39.422472320 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:39 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+ONNX Runtime: 1.23.2
+Available providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+MODEL_ID: distilgpt2
+SEED: 20260513
+BATCH: 4
+PROMPT_LEN: 64
+GENERATE_LEN: 16
+VOCAB_SIZE: 50257
+WARMUP: 1
+ITERS: 3
+TRT_BUILDER_LEVEL: 1
+TRT_WORKSPACE_MB: 512
+[SKIP] ONNX dir already exists: onnx_kv_distilgpt2
+====================================================================================================
+ONNX model candidates in onnx_kv_distilgpt2
+  onnx_kv_distilgpt2/decode_model.onnx
+    has_past_input: True has_present_output: True
+    inputs: ['input_ids', 'attention_mask', 'past.0.key', 'past.0.value', 'past.1.key', 'past.1.value', 'past.2.key', 'past.2.value'] ...
+    outputs: ['logits', 'present.0.key', 'present.0.value', 'present.1.key', 'present.1.value', 'present.2.key', 'present.2.value', 'present.3.key'] ...
+  onnx_kv_distilgpt2/prefill_model.onnx
+    has_past_input: False has_present_output: True
+    inputs: ['input_ids', 'attention_mask'] 
+    outputs: ['logits', 'present.0.key', 'present.0.value', 'present.1.key', 'present.1.value', 'present.2.key', 'present.2.value', 'present.3.key'] ...
+PREFILL FP32: onnx_kv_distilgpt2/prefill_model.onnx
+DECODE  FP32: onnx_kv_distilgpt2/decode_model.onnx
+[SKIP] FP16 models already exist.
+[SKIP] INT8 QDQ models already exist.
+====================================================================================================
+CASE: FP32_KV_CUDA
+PREFILL: onnx_kv_distilgpt2/prefill_model.onnx
+DECODE : onnx_kv_distilgpt2/decode_model.onnx
+PROVIDERS: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+DISABLE_ORT_OPT: False
+prefill active providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+decode  active providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Prefill inputs:
+  input_ids ['batch', 'sequence'] tensor(int64)
+  attention_mask ['batch', 'sequence'] tensor(int64)
+Prefill outputs:
+  logits ['batch', 'sequence', 50257] tensor(float)
+  present.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.3.key ['batch', 12, 'past_sequence', 64] tensor(float)
+Decode inputs:
+  input_ids ['batch', 'decode_sequence'] tensor(int64)
+  attention_mask ['batch', 'total_sequence'] tensor(int64)
+  past.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+Decode outputs:
+  logits ['batch', 'decode_sequence', 50257] tensor(float)
+  present.0.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.0.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.1.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.1.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.2.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.2.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.3.key ['batch', 12, 'total_sequence', 64] tensor(float)
+RESULT FAIL:
+{
+  "name": "FP32_KV_CUDA",
+  "status": "FAIL",
+  "prefill_model": "onnx_kv_distilgpt2/prefill_model.onnx",
+  "decode_model": "onnx_kv_distilgpt2/decode_model.onnx",
+  "requested_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "disable_ort_opt": false,
+  "error": "Fail(\"[ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running Expand node. Name:'/m/transformer/Expand' Status Message: /m/transformer/Expand: right operand cannot broadcast on dim 2 LeftShape: {1,66}, RightShape: {1,1,65}\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/e/llm-amd-gpu-inference-optimization/c11_llm_kv_prefill_decode_benchmark.py\", line 870, in benchmark_case\n    run_one_generation(prefill_sess, decode_sess, prompt_ids, prompt_mask)\n  File \"/mnt/e/llm-amd-gpu-inference-optimization/c11_llm_kv_prefill_decode_benchmark.py\", line 664, in run_one_generation\n    dec_outputs = decode_sess.run(None, feeds)\n  File \"/home/mxtia/.local/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py\", line 287, in run\n    return self._sess.run(output_names, input_feed, run_options)\nonnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running Expand node. Name:'/m/transformer/Expand' Status Message: /m/transformer/Expand: right operand cannot broadcast on dim 2 LeftShape: {1,66}, RightShape: {1,1,65}\n"
+}
+====================================================================================================
+CASE: FP16_KV_CUDA
+PREFILL: onnx_kv_distilgpt2_fp16/prefill_model.onnx
+DECODE : onnx_kv_distilgpt2_fp16/decode_model.onnx
+PROVIDERS: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+DISABLE_ORT_OPT: False
+RESULT FAIL:
+{
+  "name": "FP16_KV_CUDA",
+  "status": "FAIL",
+  "prefill_model": "onnx_kv_distilgpt2_fp16/prefill_model.onnx",
+  "decode_model": "onnx_kv_distilgpt2_fp16/decode_model.onnx",
+  "requested_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "disable_ort_opt": false,
+  "error": "Fail('[ONNXRuntimeError] : 1 : FAIL : Load model from onnx_kv_distilgpt2_fp16/prefill_model.onnx failed:Type Error: Type (tensor(float16)) of output arg (/m/transformer/Cast_1_output_0) of node (/m/transformer/Cast_1) does not match expected type (tensor(float)).')",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/e/llm-amd-gpu-inference-optimization/c11_llm_kv_prefill_decode_benchmark.py\", line 832, in benchmark_case\n    prefill_sess, pre_create_ms = get_session(\n  File \"/mnt/e/llm-amd-gpu-inference-optimization/c11_llm_kv_prefill_decode_benchmark.py\", line 545, in get_session\n    sess = ort.InferenceSession(\n  File \"/home/mxtia/.local/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py\", line 485, in __init__\n    self._create_inference_session(providers, provider_options, disabled_optimizers)\n  File \"/home/mxtia/.local/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py\", line 573, in _create_inference_session\n    sess = C.InferenceSession(session_options, self._model_path, True, self._read_config_from_model)\nonnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from onnx_kv_distilgpt2_fp16/prefill_model.onnx failed:Type Error: Type (tensor(float16)) of output arg (/m/transformer/Cast_1_output_0) of node (/m/transformer/Cast_1) does not match expected type (tensor(float)).\n"
+}
+====================================================================================================
+CASE: FP32_MODEL_KV_TRT_FP16
+PREFILL: onnx_kv_distilgpt2/prefill_model.onnx
+DECODE : onnx_kv_distilgpt2/decode_model.onnx
+PROVIDERS: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+DISABLE_ORT_OPT: False
+prefill active providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+decode  active providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+Prefill inputs:
+  input_ids ['batch', 'sequence'] tensor(int64)
+  attention_mask ['batch', 'sequence'] tensor(int64)
+Prefill outputs:
+  logits ['batch', 'sequence', 50257] tensor(float)
+  present.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.3.key ['batch', 12, 'past_sequence', 64] tensor(float)
+[0;93m2026-05-14 09:34:45.571429103 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 45 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[0;93m2026-05-14 09:34:49.513996578 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 45 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[1;31m2026-05-14 09:34:49.998721260 [E:onnxruntime:, sequential_executor.cc:572 ExecuteKernel] Non-zero status code returned while running Expand node. Name:'/m/transformer/Expand' Status Message: /m/transformer/Expand: right operand cannot broadcast on dim 2 LeftShape: {1,66}, RightShape: {1,1,65}[m
+[0;93m2026-05-14 09:34:54.825799208 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:54 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-14 09:34:54.825841746 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:54 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-14 09:34:54.825922469 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:54 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.0/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:54.825991513 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:54 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.1/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:54.826073326 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:54 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.2/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:54.826143406 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:54 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.3/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:54.826216795 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:54 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.4/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:54.826284768 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:54 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.5/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:54.827367256 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:54 WARNING] onnxOpImporters.cpp:1703: For zero_point with type int32 TensorRT will use INT8 instead.[m
+[1;31m2026-05-14 09:34:54.831341487 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:54   ERROR] IDequantizeLayer::setPrecision: Error Code 3: API Usage Error (Parameter check failed, condition: isQuantized(dataType) || (uint8QDQSupported() && dataType == DataType::kUINT8). A DequantizeLayer can only run in DataType::kINT8, DataType::kFP8, DataType::kFP4, or DataType::kINT4 precision In setPrecision at /_src/optimizer/api/layers/dequantizeLayer.cpp:131)[m
+[1;31m2026-05-14 09:34:54.833337268 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:54   ERROR] ITensor::getDimensions: Error Code 3: API Usage Error (m.transformer.h.0.attn.c_attn.bias_DequantizeLinear: only activation datatypes allowed as input to this layer. In checkActivation at /_src/optimizer/api/layers/dequantizeLayer.cpp:173)[m
+[1;31m2026-05-14 09:34:54.834046225 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:54   ERROR] ModelImporter.cpp:138: While parsing node number 1 [DequantizeLinear -> "m.transformer.h.0.attn.c_attn.bias"]:[m
+[1;31m2026-05-14 09:34:54.835023715 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:54   ERROR] ModelImporter.cpp:140: --- Begin node ---
+input: "m.transformer.h.0.attn.c_attn.bias_quantized"
+input: "m.transformer.h.0.attn.c_attn.bias_quantized_scale"
+input: "m.transformer.h.0.attn.c_attn.bias_quantized_zero_point"
+output: "m.transformer.h.0.attn.c_attn.bias"
+name: "m.transformer.h.0.attn.c_attn.bias_DequantizeLinear"
+op_type: "DequantizeLinear"
+attribute {
+  name: "axis"
+  i: 0
+  type: INT
+}
+[m
+[1;31m2026-05-14 09:34:54.835047066 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:54   ERROR] ModelImporter.cpp:141: --- End node ---[m
+[1;31m2026-05-14 09:34:54.835052118 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:54   ERROR] ModelImporter.cpp:149: ERROR: ModelImporter.cpp:506 In function parseNode:
+[6] Invalid Node - m.transformer.h.0.attn.c_attn.bias_DequantizeLinear
+IDequantizeLayer::setPrecision: Error Code 3: API Usage Error (Parameter check failed, condition: isQuantized(dataType) || (uint8QDQSupported() && dataType == DataType::kUINT8). A DequantizeLayer can only run in DataType::kINT8, DataType::kFP8, DataType::kFP4, or DataType::kINT4 precision In setPrecision at /_src/optimizer/api/layers/dequantizeLayer.cpp:131)
+ITensor::getDimensions: Error Code 3: API Usage Error (m.transformer.h.0.attn.c_attn.bias_DequantizeLinear: only activation datatypes allowed as input to this layer. In checkActivation at /_src/optimizer/api/layers/dequantizeLayer.cpp:173)[m
+[0;93m2026-05-14 09:34:54.836689966 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:54 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-14 09:34:54.836753772 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:54 WARNING] ModelImporter.cpp:994: Make sure output /m/transformer/Shape_output_0 has Int64 binding.[m
+[0;93m2026-05-14 09:34:55.974324552 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:55 WARNING] ModelImporter.cpp:739: Make sure input /m/transformer/Shape_output_0 has Int64 binding.[m
+[0;93m2026-05-14 09:34:55.974376503 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:55 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-14 09:34:55.974383518 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:55 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-14 09:34:55.974467754 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:55 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.0/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:55.974540456 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:55 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.1/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:55.974617471 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:55 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.2/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:55.974690549 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:55 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.3/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:55.974773285 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:55 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.4/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:55.974841313 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:55 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.5/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:55.975768198 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:55 WARNING] onnxOpImporters.cpp:1703: For zero_point with type int32 TensorRT will use INT8 instead.[m
+[1;31m2026-05-14 09:34:55.975809275 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:55   ERROR] IDequantizeLayer::setPrecision: Error Code 3: API Usage Error (Parameter check failed, condition: isQuantized(dataType) || (uint8QDQSupported() && dataType == DataType::kUINT8). A DequantizeLayer can only run in DataType::kINT8, DataType::kFP8, DataType::kFP4, or DataType::kINT4 precision In setPrecision at /_src/optimizer/api/layers/dequantizeLayer.cpp:131)[m
+[1;31m2026-05-14 09:34:55.975844644 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:55   ERROR] ITensor::getDimensions: Error Code 3: API Usage Error (m.transformer.h.0.ln_1.bias_DequantizeLinear: only activation datatypes allowed as input to this layer. In checkActivation at /_src/optimizer/api/layers/dequantizeLayer.cpp:173)[m
+[1;31m2026-05-14 09:34:55.975859224 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:55   ERROR] ModelImporter.cpp:138: While parsing node number 2 [DequantizeLinear -> "m.transformer.h.0.ln_1.bias"]:[m
+[1;31m2026-05-14 09:34:55.975877251 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:55   ERROR] ModelImporter.cpp:140: --- Begin node ---
+input: "m.transformer.h.0.ln_1.bias_quantized"
+input: "m.transformer.h.0.ln_1.bias_quantized_scale"
+input: "m.transformer.h.0.ln_1.bias_quantized_zero_point"
+output: "m.transformer.h.0.ln_1.bias"
+name: "m.transformer.h.0.ln_1.bias_DequantizeLinear"
+op_type: "DequantizeLinear"
+attribute {
+  name: "axis"
+  i: 1
+  type: INT
+}
+[m
+[1;31m2026-05-14 09:34:55.975879803 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:55   ERROR] ModelImporter.cpp:141: --- End node ---[m
+[1;31m2026-05-14 09:34:55.975883442 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:55   ERROR] ModelImporter.cpp:149: ERROR: ModelImporter.cpp:506 In function parseNode:
+[6] Invalid Node - m.transformer.h.0.ln_1.bias_DequantizeLinear
+IDequantizeLayer::setPrecision: Error Code 3: API Usage Error (Parameter check failed, condition: isQuantized(dataType) || (uint8QDQSupported() && dataType == DataType::kUINT8). A DequantizeLayer can only run in DataType::kINT8, DataType::kFP8, DataType::kFP4, or DataType::kINT4 precision In setPrecision at /_src/optimizer/api/layers/dequantizeLayer.cpp:131)
+ITensor::getDimensions: Error Code 3: API Usage Error (m.transformer.h.0.ln_1.bias_DequantizeLinear: only activation datatypes allowed as input to this layer. In checkActivation at /_src/optimizer/api/layers/dequantizeLayer.cpp:173)[m
+[0;93m2026-05-14 09:34:59.054531282 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:59 WARNING] ModelImporter.cpp:739: Make sure input /m/transformer/Shape_output_0 has Int64 binding.[m
+[0;93m2026-05-14 09:34:59.059170561 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:59 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-14 09:34:59.059223496 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:59 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-14 09:34:59.059412504 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:59 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.0/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:59.059550307 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:59 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.1/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:59.059632344 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:59 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.2/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:59.059758102 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:59 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.3/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:59.060001954 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:59 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.4/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:59.060226436 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:59 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.5/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:34:59.067557536 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:34:59 WARNING] onnxOpImporters.cpp:1703: For zero_point with type int32 TensorRT will use INT8 instead.[m
+[1;31m2026-05-14 09:34:59.075214353 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:59   ERROR] IDequantizeLayer::setPrecision: Error Code 3: API Usage Error (Parameter check failed, condition: isQuantized(dataType) || (uint8QDQSupported() && dataType == DataType::kUINT8). A DequantizeLayer can only run in DataType::kINT8, DataType::kFP8, DataType::kFP4, or DataType::kINT4 precision In setPrecision at /_src/optimizer/api/layers/dequantizeLayer.cpp:131)[m
+[1;31m2026-05-14 09:34:59.078536481 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:59   ERROR] ITensor::getDimensions: Error Code 3: API Usage Error (m.transformer.h.0.mlp.c_fc.bias_DequantizeLinear: only activation datatypes allowed as input to this layer. In checkActivation at /_src/optimizer/api/layers/dequantizeLayer.cpp:173)[m
+[1;31m2026-05-14 09:34:59.079909769 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:59   ERROR] ModelImporter.cpp:138: While parsing node number 1 [DequantizeLinear -> "m.transformer.h.0.mlp.c_fc.bias"]:[m
+[1;31m2026-05-14 09:34:59.080283072 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:59   ERROR] ModelImporter.cpp:140: --- Begin node ---
+input: "m.transformer.h.0.mlp.c_fc.bias_quantized"
+input: "m.transformer.h.0.mlp.c_fc.bias_quantized_scale"
+input: "m.transformer.h.0.mlp.c_fc.bias_quantized_zero_point"
+output: "m.transformer.h.0.mlp.c_fc.bias"
+name: "m.transformer.h.0.mlp.c_fc.bias_DequantizeLinear"
+op_type: "DequantizeLinear"
+attribute {
+  name: "axis"
+  i: 0
+  type: INT
+}
+[m
+[1;31m2026-05-14 09:34:59.080310163 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:59   ERROR] ModelImporter.cpp:141: --- End node ---[m
+[1;31m2026-05-14 09:34:59.080349082 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:34:59   ERROR] ModelImporter.cpp:149: ERROR: ModelImporter.cpp:506 In function parseNode:
+[6] Invalid Node - m.transformer.h.0.mlp.c_fc.bias_DequantizeLinear
+IDequantizeLayer::setPrecision: Error Code 3: API Usage Error (Parameter check failed, condition: isQuantized(dataType) || (uint8QDQSupported() && dataType == DataType::kUINT8). A DequantizeLayer can only run in DataType::kINT8, DataType::kFP8, DataType::kFP4, or DataType::kINT4 precision In setPrecision at /_src/optimizer/api/layers/dequantizeLayer.cpp:131)
+ITensor::getDimensions: Error Code 3: API Usage Error (m.transformer.h.0.mlp.c_fc.bias_DequantizeLinear: only activation datatypes allowed as input to this layer. In checkActivation at /_src/optimizer/api/layers/dequantizeLayer.cpp:173)[m
+[0;93m2026-05-14 09:35:06.256864636 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:35:06 WARNING] ModelImporter.cpp:739: Make sure input /m/transformer/Shape_output_0 has Int64 binding.[m
+[0;93m2026-05-14 09:35:06.261585970 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:35:06 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-14 09:35:06.263422483 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:35:06 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-14 09:35:06.263996979 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:35:06 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.0/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:35:06.264462039 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:35:06 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.1/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:35:06.265045731 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:35:06 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.2/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:35:06.265445880 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:35:06 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.3/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:35:06.265958828 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:35:06 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.4/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:35:06.266501129 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:35:06 WARNING] WeightsContext.cpp:468: Empty initializer /m/transformer/h.5/attn/Constant_16_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-14 09:35:06.292841317 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-14 01:35:06 WARNING] onnxOpImporters.cpp:1695: TensorRT supports QuantizeLinear/DequantizeLinear with UINT8 zero_point only on DLA (version >= 3.16). Defaulting to INT8 instead. To import as UINT8, set the kIMPORT_UINT8_QUANTIZATION flag.[m
+[1;31m2026-05-14 09:35:06.296114692 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:35:06   ERROR] ModelImporter.cpp:138: While parsing node number 22 [QuantizeLinear -> "m.transformer.wpe.weight_QuantizeLinear_Output"]:[m
+[1;31m2026-05-14 09:35:06.299098142 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:35:06   ERROR] ModelImporter.cpp:140: --- Begin node ---
+input: "m.transformer.wpe.weight"
+input: "m.transformer.wpe.weight_scale"
+input: "m.transformer.wpe.weight_zero_point"
+output: "m.transformer.wpe.weight_QuantizeLinear_Output"
+name: "m.transformer.wpe.weight_QuantizeLinear"
+op_type: "QuantizeLinear"
+attribute {
+  name: "axis"
+  i: 1
+  type: INT
+}
+[m
+[1;31m2026-05-14 09:35:06.299141050 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:35:06   ERROR] ModelImporter.cpp:141: --- End node ---[m
+[1;31m2026-05-14 09:35:06.299146326 [E:onnxruntime:Default, tensorrt_execution_provider.h:90 log] [2026-05-14 01:35:06   ERROR] ModelImporter.cpp:149: ERROR: onnxOpImporters.cpp:1738 In function QuantDequantLinearHelper:
+[6] Assertion failed: shiftIsAllZeros(zeroPoint): Non-zero zero point is not supported. Please set kENABLE_UINT8_AND_ASYMMETRIC_QUANTIZATION_DLAto enable asymmetric quantization if it is on DLA.[m

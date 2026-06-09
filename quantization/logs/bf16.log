@@ -1,0 +1,38 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+{
+  "prompt": "Hello, I am testing low precision inference performance.",
+  "input_tokens": 10,
+  "new_tokens": 32,
+  "warmup_runs": 3,
+  "test_runs": 10,
+  "latencies_sec": [
+    0.15937304496765137,
+    0.12920355796813965,
+    0.1313934326171875,
+    0.17992877960205078,
+    0.1378178596496582,
+    0.12571930885314941,
+    0.13924169540405273,
+    0.12731695175170898,
+    0.1311788558959961,
+    0.15610814094543457
+  ],
+  "avg_latency_sec": 0.14172816276550293,
+  "min_latency_sec": 0.12571930885314941,
+  "max_latency_sec": 0.17992877960205078,
+  "std_latency_sec": 0.016845807822541255,
+  "avg_tokens_per_sec": 225.78434219136648,
+  "peak_memory_mb": 175.20361328125,
+  "output_text": "Hello, I am testing low precision inference performance.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+  "status": "ok",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3060",
+  "dtype": "bf16",
+  "torch_dtype": "torch.bfloat16",
+  "torch_version": "2.10.0+cu128",
+  "cuda_available": true,
+  "hip_version": null,
+  "model_path": "./hf_models/distilgpt2",
+  "model_class": "GPT2LMHeadModel",
+  "tokenizer_class": "GPT2TokenizerFast"
+}

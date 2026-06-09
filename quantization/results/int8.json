@@ -1,0 +1,19 @@
+{
+  "precision": "int8",
+  "model_path": "./hf_models/distilgpt2",
+  "prompt": "Hello, I am testing low precision and quantized inference performance.",
+  "max_new_tokens": 32,
+  "warmup_runs": 3,
+  "test_runs": 10,
+  "torch_version": "2.10.0+cu128",
+  "cuda_available": true,
+  "device_name": "NVIDIA GeForce RTX 3060",
+  "status": "ok",
+  "avg_latency_sec": 0.36973596669995457,
+  "min_latency_sec": 0.3406460190017242,
+  "max_latency_sec": 0.4293237530000624,
+  "avg_tokens_per_sec": 86.94540852256318,
+  "avg_generated_tokens": 32,
+  "peak_memory_mb": 131.72705078125,
+  "sample_output": "Hello, I am testing low precision and quantized inference performance.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+}

@@ -1,0 +1,33 @@
+{
+  "framework": "pytorch",
+  "precision": "fp16",
+  "model_path": "./hf_models/distilgpt2",
+  "prompt": "Hello, I am testing ONNX vs PyTorch forward inference.",
+  "warmup_runs": 3,
+  "test_runs": 10,
+  "torch_version": "2.10.0+cu128",
+  "cuda_available": true,
+  "device_name": "NVIDIA GeForce RTX 3060",
+  "status": "ok",
+  "avg_latency_sec": 0.004612684398307465,
+  "min_latency_sec": 0.0034164549942943268,
+  "max_latency_sec": 0.008760830001847353,
+  "peak_memory_mb": 176.021484375,
+  "logits_shape": [
+    1,
+    15,
+    50257
+  ],
+  "last_token_logits_sample": [
+    -68.5625,
+    -69.1875,
+    -68.1875,
+    -69.9375,
+    -69.8125,
+    -70.0625,
+    -69.375,
+    -67.875,
+    -69.25,
+    -67.625
+  ]
+}

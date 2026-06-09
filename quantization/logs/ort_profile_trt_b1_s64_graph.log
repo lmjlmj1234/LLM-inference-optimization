@@ -1,0 +1,150 @@
+================================================================================
+[CONFIG]
+================================================================================
+model: quantization/results/last_token_output_scaling/distilgpt2_forward_fp16_last_logits.onnx
+provider: trt
+batch: 1
+seq_len: 64
+warmup: 10
+iters: 30
+fixed_profile: True
+cuda_graph: True
+trt_cache: /home/mxtia/.cache/ort_trt_cache_b1_s64_graph
+available providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+
+================================================================================
+[CREATE SESSION]
+================================================================================
+providers request: [('TensorrtExecutionProvider', {'device_id': 0, 'trt_fp16_enable': '1', 'trt_engine_cache_enable': '1', 'trt_engine_cache_path': '/home/mxtia/.cache/ort_trt_cache_b1_s64_graph', 'trt_min_subgraph_size': '1', 'trt_builder_optimization_level': '3', 'trt_profile_min_shapes': 'input_ids:1x64,attention_mask:1x64', 'trt_profile_opt_shapes': 'input_ids:1x64,attention_mask:1x64', 'trt_profile_max_shapes': 'input_ids:1x64,attention_mask:1x64', 'trt_cuda_graph_enable': '1'}), ('CUDAExecutionProvider', {'device_id': 0, 'cudnn_conv_algo_search': 'EXHAUSTIVE', 'cudnn_conv_use_max_workspace': '1', 'do_copy_in_default_stream': '1'}), 'CPUExecutionProvider']
+*************** EP Error ***************
+EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:898 std::shared_ptr<onnxruntime::IExecutionProviderFactory> onnxruntime::python::CreateExecutionProviderFactoryInstance(const onnxruntime::SessionOptions&, const std::string&, const onnxruntime::ProviderOptionsMap&) [ERROR] [TensorRT] The value for the key 'trt_cuda_graph_enable' should be 'True' or 'False'. Default value is 'False'.
+
+ when using [('TensorrtExecutionProvider', {'device_id': 0, 'trt_fp16_enable': '1', 'trt_engine_cache_enable': '1', 'trt_engine_cache_path': '/home/mxtia/.cache/ort_trt_cache_b1_s64_graph', 'trt_min_subgraph_size': '1', 'trt_builder_optimization_level': '3', 'trt_profile_min_shapes': 'input_ids:1x64,attention_mask:1x64', 'trt_profile_opt_shapes': 'input_ids:1x64,attention_mask:1x64', 'trt_profile_max_shapes': 'input_ids:1x64,attention_mask:1x64', 'trt_cuda_graph_enable': '1'}), ('CUDAExecutionProvider', {'device_id': 0, 'cudnn_conv_algo_search': 'EXHAUSTIVE', 'cudnn_conv_use_max_workspace': '1', 'do_copy_in_default_stream': '1'}), 'CPUExecutionProvider']
+Falling back to ['CPUExecutionProvider'] and retrying.
+****************************************
+session providers: ['CPUExecutionProvider']
+provider options: {'CPUExecutionProvider': {}}
+session_creation_sec: 3.326605
+
+================================================================================
+[FIRST RUN]
+================================================================================
+first_inference_ms: 33.156041
+outputs: [((1, 50257), dtype('float16'))]
+
+================================================================================
+[WARMUP]
+================================================================================
+warmup avg=29.854409 ms p50=29.951066 p95=31.201542 min=28.600777 max=31.812410
+
+================================================================================
+[BENCHMARK]
+================================================================================
+benchmark avg=31.211276 ms p50=30.967458 p90=33.033862 p95=33.762179 p99=34.517040 min=28.377117 max=34.601049 std=1.394756
+
+================================================================================
+[PROFILE SAVED]
+================================================================================
+onnxruntime_profile__2026-05-12_11-30-59.json
+
+================================================================================
+[ORT PROFILE SUMMARY]
+================================================================================
+profile: onnxruntime_profile__2026-05-12_11-30-59.json
+
+[Event categories]
+Node: 29315
+Session: 84
+
+[By provider]
+CPUExecutionProvider           count= 29315 dur_ms=  1176.134 pct=100.00%
+
+[Top op types]
+Gemm                           count=   984 dur_ms=   636.714 pct= 54.14%
+MatMul                         count=   533 dur_ms=   141.224 pct= 12.01%
+LayerNormalization             count=   533 dur_ms=   123.020 pct= 10.46%
+Exp                            count=   246 dur_ms=    57.156 pct=  4.86%
+Cast                           count=  3362 dur_ms=    40.066 pct=  3.41%
+Add                            count=  1271 dur_ms=    22.107 pct=  1.88%
+Transpose                      count=   984 dur_ms=    15.591 pct=  1.33%
+Mul                            count=  1025 dur_ms=    14.911 pct=  1.27%
+Slice                          count=  2255 dur_ms=    14.259 pct=  1.21%
+Gather                         count=  2911 dur_ms=    13.904 pct=  1.18%
+Reshape                        count=  3075 dur_ms=    13.360 pct=  1.14%
+Unsqueeze                      count=  3690 dur_ms=    12.529 pct=  1.07%
+Concat                         count=  2050 dur_ms=     9.391 pct=  0.80%
+Div                            count=   492 dur_ms=     9.306 pct=  0.79%
+Pow                            count=   492 dur_ms=     8.908 pct=  0.76%
+Shape                          count=  1845 dur_ms=     7.693 pct=  0.65%
+Where                          count=   246 dur_ms=     7.310 pct=  0.62%
+Tanh                           count=   246 dur_ms=     6.425 pct=  0.55%
+Squeeze                        count=  1763 dur_ms=     5.943 pct=  0.51%
+Sub                            count=   533 dur_ms=     5.252 pct=  0.45%
+Split                          count=   246 dur_ms=     5.124 pct=  0.44%
+ReduceMax                      count=   246 dur_ms=     2.888 pct=  0.25%
+ReduceSum                      count=   246 dur_ms=     2.781 pct=  0.24%
+Range                          count=    41 dur_ms=     0.272 pct=  0.02%
+
+[Top node names]
+/lm_head/MatMul_kernel_time                                                      count=    41 dur_ms=   128.748 pct= 10.95%
+/transformer/h.2/mlp/c_fc/Gemm_kernel_time                                       count=    41 dur_ms=    35.414 pct=  3.01%
+/transformer/h.4/mlp/c_fc/Gemm_kernel_time                                       count=    41 dur_ms=    35.325 pct=  3.00%
+/transformer/h.4/mlp/c_proj/Gemm_kernel_time                                     count=    41 dur_ms=    35.300 pct=  3.00%
+/transformer/h.2/mlp/c_proj/Gemm_kernel_time                                     count=    41 dur_ms=    35.135 pct=  2.99%
+/transformer/h.5/mlp/c_fc/Gemm_kernel_time                                       count=    41 dur_ms=    35.040 pct=  2.98%
+/transformer/h.3/mlp/c_fc/Gemm_kernel_time                                       count=    41 dur_ms=    34.962 pct=  2.97%
+/transformer/h.5/mlp/c_proj/Gemm_kernel_time                                     count=    41 dur_ms=    34.932 pct=  2.97%
+/transformer/h.1/mlp/c_fc/Gemm_kernel_time                                       count=    41 dur_ms=    34.824 pct=  2.96%
+/transformer/h.0/mlp/c_proj/Gemm_kernel_time                                     count=    41 dur_ms=    34.663 pct=  2.95%
+/transformer/h.0/mlp/c_fc/Gemm_kernel_time                                       count=    41 dur_ms=    34.592 pct=  2.94%
+/transformer/h.3/mlp/c_proj/Gemm_kernel_time                                     count=    41 dur_ms=    34.329 pct=  2.92%
+/transformer/h.1/mlp/c_proj/Gemm_kernel_time                                     count=    41 dur_ms=    34.115 pct=  2.90%
+/transformer/h.0/attn/c_attn/Gemm_kernel_time                                    count=    41 dur_ms=    28.102 pct=  2.39%
+/transformer/h.1/attn/c_attn/Gemm_kernel_time                                    count=    41 dur_ms=    27.089 pct=  2.30%
+/transformer/h.5/attn/c_attn/Gemm_kernel_time                                    count=    41 dur_ms=    26.739 pct=  2.27%
+/transformer/h.2/attn/c_attn/Gemm_kernel_time                                    count=    41 dur_ms=    26.612 pct=  2.26%
+/transformer/h.3/attn/c_attn/Gemm_kernel_time                                    count=    41 dur_ms=    26.497 pct=  2.25%
+/transformer/h.4/attn/c_attn/Gemm_kernel_time                                    count=    41 dur_ms=    26.273 pct=  2.23%
+Exp_892_kernel_time                                                              count=    41 dur_ms=    12.709 pct=  1.08%
+/transformer/h.4/ln_1/LayerNormalization_kernel_time                             count=    41 dur_ms=    10.245 pct=  0.87%
+/transformer/ln_f/LayerNormalization_kernel_time                                 count=    41 dur_ms=     9.811 pct=  0.83%
+/transformer/h.2/ln_1/LayerNormalization_kernel_time                             count=    41 dur_ms=     9.701 pct=  0.82%
+/transformer/h.0/ln_1/LayerNormalization_kernel_time                             count=    41 dur_ms=     9.668 pct=  0.82%
+/transformer/h.3/ln_1/LayerNormalization_kernel_time                             count=    41 dur_ms=     9.664 pct=  0.82%
+/transformer/h.2/attn/c_proj/Gemm_kernel_time                                    count=    41 dur_ms=     9.642 pct=  0.82%
+Exp_877_kernel_time                                                              count=    41 dur_ms=     9.625 pct=  0.82%
+/transformer/h.0/ln_2/LayerNormalization_kernel_time                             count=    41 dur_ms=     9.587 pct=  0.82%
+/transformer/h.4/attn/c_proj/Gemm_kernel_time                                    count=    41 dur_ms=     9.523 pct=  0.81%
+/transformer/h.2/ln_2/LayerNormalization_kernel_time                             count=    41 dur_ms=     9.507 pct=  0.81%
+
+[Slowest individual node events]
+dur_ms=    3.589 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.544 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.476 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.468 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.422 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.344 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.331 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.272 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.261 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.261 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.253 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.252 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.218 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.194 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.185 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.180 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.173 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.155 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.148 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.136 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.111 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.110 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.103 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.101 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.076 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.074 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.071 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.068 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.066 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    3.059 provider=CPUExecutionProvider         op=MatMul               name=/lm_head/MatMul_kernel_time

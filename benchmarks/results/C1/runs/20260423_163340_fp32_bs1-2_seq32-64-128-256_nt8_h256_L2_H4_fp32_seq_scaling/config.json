@@ -1,0 +1,27 @@
+{
+  "dtype": "fp32",
+  "batch_sizes": [
+    1,
+    2
+  ],
+  "seq_lens": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "max_new_tokens": 8,
+  "warmup": 2,
+  "repeat": 5,
+  "vocab_size": 32000,
+  "max_seq_len": 512,
+  "hidden_size": 256,
+  "num_layers": 2,
+  "num_heads": 4,
+  "out_dir": "benchmarks/results",
+  "run_name": "fp16_seq_scaling",
+  "seed": 0,
+  "run_id": "20260423_163340_fp32_bs1-2_seq32-64-128-256_nt8_h256_L2_H4_fp16_seq_scaling",
+  "timestamp": "2026-04-23T16:33:40.038611",
+  "device": "cuda"
+}

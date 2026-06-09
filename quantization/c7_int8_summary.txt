@@ -1,0 +1,26 @@
+C7 INT8 Deployment Exploration Summary================================================================================
+FP32 model: ./quantization/results/distilgpt2_forward_fp32.onnx
+INT8 model: ./quantization/results/distilgpt2_forward_int8_dynamic.onnx
+Batch size: 4
+Sequence length: 64
+
+[Model size]
+FP32 model size: 460.947 MBINT8 model size: 229.150 MBSize reduction: 50.3%
+
+[Correctness]
+max_abs_diff_max: 31.054771
+max_abs_diff_mean: 19.403625
+mean_abs_diff_mean: 3.332161
+rmse_mean: 4.162279
+cosine_similarity_mean: 0.99800157
+top1_agreement_mean: 0.418359
+
+[CPU benchmark]
+FP32 CPU avg latency: 97.801586 msINT8 CPU avg latency: 45.763983 msSpeedup: 2.14xLatency reduction: 53.2%
+FP32 CPU samples/s: 40.899
+INT8 CPU samples/s: 87.405
+FP32 CPU tokens/s: 2617.544
+INT8 CPU tokens/s: 5593.919
+
+[TensorRT INT8]
+TensorRT INT8 was not force-run in this script. It is treated as an exploratory path requiring representative calibration data, calibration cache generation, INT8 engine build, and additional accuracy validation.

@@ -1,0 +1,356 @@
+[0;93m2026-05-13 10:58:14.160834310 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 6 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[0;93m2026-05-13 10:58:18.310924133 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 10:58:18.310970006 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 10:58:18.311019796 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.0/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 10:58:18.311092202 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.1/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 10:58:18.311149489 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.2/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 10:58:18.311205231 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.3/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 10:58:18.311332605 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.4/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 10:58:18.311410631 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.5/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 10:58:18.689354069 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 10:58:18.689399721 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 10:58:18.689438106 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.0/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 10:58:18.689504260 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.1/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 10:58:18.689560679 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.2/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 10:58:18.689615320 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.3/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 10:58:18.689678191 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.4/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 10:58:18.689733099 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:18 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.5/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 10:58:18.718741535 [W:onnxruntime:Default, tensorrt_execution_provider.cc:230 loadTimingCacheFile] [TensorRT EP] Could not read timing cache from: ./trt_engine_cache_int8_bench_level0_ws512m/TensorrtExecutionProvider_cache_sm86.timing. A new timing cache will be generated and written.[m
+[0;93m2026-05-13 10:58:29.091315301 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 6 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+ONNX Runtime version: 1.23.2
+Available providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+WARMUP: 10
+ITERS: 100
+SEED: 20260513
+INPUT:
+  input_ids shape: (4, 64) dtype=int64 range=[0,50257)
+  attention_mask shape: (4, 64) dtype=int64 all ones
+INT8_MODEL: ./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx
+FP32_MODEL: ./quantization/results/distilgpt2_forward.onnx
+====================================================================================================
+CASE: INT8_QDQ_CPU_EP
+MODEL: ./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx
+PROVIDERS: ['CPUExecutionProvider']
+DISABLE_ORT_OPT: True
+  session providers: ['CPUExecutionProvider']
+  inputs:
+    input_ids [4, 64] tensor(int64)
+    attention_mask [4, 64] tensor(int64)
+  outputs:
+    logits [4, 64, 50257] tensor(float)
+RESULT OK:
+{
+  "name": "INT8_QDQ_CPU_EP",
+  "status": "OK",
+  "model": "./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx",
+  "requested_providers": [
+    "CPUExecutionProvider"
+  ],
+  "active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "disable_ort_opt": true,
+  "session_create_ms": 1241.7146940006205,
+  "warmup": 10,
+  "iters": 100,
+  "seed": 20260513,
+  "batch": 4,
+  "seq": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "output_shape": [
+    4,
+    64,
+    50257
+  ],
+  "output_dtype": "float32",
+  "output_sample_first8": [
+    -38.56740188598633,
+    -36.229984283447266,
+    -38.56740188598633,
+    -38.56740188598633,
+    -38.56740188598633,
+    -39.73611068725586,
+    -37.3986930847168,
+    -36.229984283447266
+  ],
+  "latency_ms_avg": 154.72097724995365,
+  "latency_ms_min": 119.21149099998729,
+  "latency_ms_max": 246.67067999962455,
+  "latency_ms_p50": 149.07071500010716,
+  "latency_ms_p90": 175.6150353999146,
+  "latency_ms_p95": 193.74301680004461,
+  "latency_ms_p99": 228.50750046024595,
+  "throughput_samples_per_s": 25.852990790886427,
+  "throughput_tokens_per_s": 1654.5914106167313
+}
+====================================================================================================
+CASE: INT8_QDQ_CUDA_EP
+MODEL: ./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx
+PROVIDERS: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+DISABLE_ORT_OPT: True
+PROVIDER_OPTIONS:
+  {}
+  {}
+  session providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+  inputs:
+    input_ids [4, 64] tensor(int64)
+    attention_mask [4, 64] tensor(int64)
+  outputs:
+    logits [4, 64, 50257] tensor(float)
+RESULT OK:
+{
+  "name": "INT8_QDQ_CUDA_EP",
+  "status": "OK",
+  "model": "./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx",
+  "requested_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "active_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "disable_ort_opt": true,
+  "session_create_ms": 1472.705840999879,
+  "warmup": 10,
+  "iters": 100,
+  "seed": 20260513,
+  "batch": 4,
+  "seq": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "output_shape": [
+    4,
+    64,
+    50257
+  ],
+  "output_dtype": "float32",
+  "output_sample_first8": [
+    -38.56740188598633,
+    -37.3986930847168,
+    -39.73611068725586,
+    -38.56740188598633,
+    -39.73611068725586,
+    -39.73611068725586,
+    -37.3986930847168,
+    -37.3986930847168
+  ],
+  "latency_ms_avg": 15.307017059958525,
+  "latency_ms_min": 14.11776000077225,
+  "latency_ms_max": 28.83443900009297,
+  "latency_ms_p50": 14.823920000253565,
+  "latency_ms_p90": 16.59595339979205,
+  "latency_ms_p95": 17.31531899977199,
+  "latency_ms_p99": 18.226970149771716,
+  "throughput_samples_per_s": 261.3180598369855,
+  "throughput_tokens_per_s": 16724.355829567074
+}
+====================================================================================================
+CASE: INT8_QDQ_TRT_EP_level0_ws512m
+MODEL: ./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx
+PROVIDERS: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+DISABLE_ORT_OPT: True
+PROVIDER_OPTIONS:
+  {'trt_int8_enable': 'True', 'trt_fp16_enable': 'True', 'trt_engine_cache_enable': 'True', 'trt_engine_cache_path': './trt_engine_cache_int8_bench_level0_ws512m', 'trt_timing_cache_enable': 'True', 'trt_builder_optimization_level': '0', 'trt_max_workspace_size': '536870912', 'trt_profile_min_shapes': 'input_ids:4x64,attention_mask:4x64', 'trt_profile_opt_shapes': 'input_ids:4x64,attention_mask:4x64', 'trt_profile_max_shapes': 'input_ids:4x64,attention_mask:4x64'}
+  {}
+  {}
+  session providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+  inputs:
+    input_ids [4, 64] tensor(int64)
+    attention_mask [4, 64] tensor(int64)
+  outputs:
+    logits [4, 64, 50257] tensor(float)
+RESULT OK:
+{
+  "name": "INT8_QDQ_TRT_EP_level0_ws512m",
+  "status": "OK",
+  "model": "./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx",
+  "requested_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "active_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "disable_ort_opt": true,
+  "session_create_ms": 8959.994226999697,
+  "warmup": 10,
+  "iters": 100,
+  "seed": 20260513,
+  "batch": 4,
+  "seq": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "output_shape": [
+    4,
+    64,
+    50257
+  ],
+  "output_dtype": "float32",
+  "output_sample_first8": [
+    -38.5625,
+    -36.25,
+    -38.5625,
+    -38.5625,
+    -39.75,
+    -39.75,
+    -37.40625,
+    -37.40625
+  ],
+  "latency_ms_avg": 7.8474741599893605,
+  "latency_ms_min": 6.677085000774241,
+  "latency_ms_max": 26.47540499947354,
+  "latency_ms_p50": 7.186909499978356,
+  "latency_ms_p90": 8.451623599921732,
+  "latency_ms_p95": 9.46020624937772,
+  "latency_ms_p99": 15.834675120195298,
+  "throughput_samples_per_s": 509.7181485979462,
+  "throughput_tokens_per_s": 32621.961510268557
+}
+====================================================================================================
+CASE: FP32_ORIGINAL_CUDA_EP
+MODEL: ./quantization/results/distilgpt2_forward.onnx
+PROVIDERS: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+DISABLE_ORT_OPT: False
+PROVIDER_OPTIONS:
+  {}
+  {}
+  session providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+  inputs:
+    input_ids ['batch_size', 'seq_len'] tensor(int64)
+    attention_mask ['batch_size', 'seq_len'] tensor(int64)
+  outputs:
+    logits ['batch_size', 'seq_len', 50257] tensor(float16)
+RESULT OK:
+{
+  "name": "FP32_ORIGINAL_CUDA_EP",
+  "status": "OK",
+  "model": "./quantization/results/distilgpt2_forward.onnx",
+  "requested_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "active_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "disable_ort_opt": false,
+  "session_create_ms": 2876.6462049998154,
+  "warmup": 10,
+  "iters": 100,
+  "seed": 20260513,
+  "batch": 4,
+  "seq": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "output_shape": [
+    4,
+    64,
+    50257
+  ],
+  "output_dtype": "float16",
+  "output_sample_first8": [
+    -32.25,
+    -30.390625,
+    -32.3125,
+    -32.0,
+    -32.5625,
+    -33.0,
+    -31.078125,
+    -30.890625
+  ],
+  "latency_ms_avg": 6.065523460010809,
+  "latency_ms_min": 5.27457400039566,
+  "latency_ms_max": 8.5115499996391,
+  "latency_ms_p50": 5.686143500042817,
+  "latency_ms_p90": 7.656186500298644,
+  "latency_ms_p95": 8.130888299592698,
+  "latency_ms_p99": 8.335267630518503,
+  "throughput_samples_per_s": 659.4649293455823,
+  "throughput_tokens_per_s": 42205.755478117266
+}
+====================================================================================================
+CASE: FP32_ORIGINAL_TRT_FP16_EP_level0_ws512m
+MODEL: ./quantization/results/distilgpt2_forward.onnx
+PROVIDERS: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+DISABLE_ORT_OPT: False
+PROVIDER_OPTIONS:
+  [0;93m2026-05-13 10:58:31.432880554 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:31 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 10:58:31.432930565 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:31 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 10:58:31.657099130 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:31 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 10:58:31.657148076 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 02:58:31 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 10:58:31.692504390 [W:onnxruntime:Default, tensorrt_execution_provider.cc:230 loadTimingCacheFile] [TensorRT EP] Could not read timing cache from: ./trt_engine_cache_fp16_bench_level0_ws512m/TensorrtExecutionProvider_cache_sm86.timing. A new timing cache will be generated and written.[m
+{'trt_fp16_enable': 'True', 'trt_engine_cache_enable': 'True', 'trt_engine_cache_path': './trt_engine_cache_fp16_bench_level0_ws512m', 'trt_timing_cache_enable': 'True', 'trt_builder_optimization_level': '0', 'trt_max_workspace_size': '536870912', 'trt_profile_min_shapes': 'input_ids:4x64,attention_mask:4x64', 'trt_profile_opt_shapes': 'input_ids:4x64,attention_mask:4x64', 'trt_profile_max_shapes': 'input_ids:4x64,attention_mask:4x64'}
+  {}
+  {}
+  session providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+  inputs:
+    input_ids ['batch_size', 'seq_len'] tensor(int64)
+    attention_mask ['batch_size', 'seq_len'] tensor(int64)
+  outputs:
+    logits ['batch_size', 'seq_len', 50257] tensor(float16)
+RESULT OK:
+{
+  "name": "FP32_ORIGINAL_TRT_FP16_EP_level0_ws512m",
+  "status": "OK",
+  "model": "./quantization/results/distilgpt2_forward.onnx",
+  "requested_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "active_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "disable_ort_opt": false,
+  "session_create_ms": 9972.5466459995,
+  "warmup": 10,
+  "iters": 100,
+  "seed": 20260513,
+  "batch": 4,
+  "seq": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "output_shape": [
+    4,
+    64,
+    50257
+  ],
+  "output_dtype": "float16",
+  "output_sample_first8": [
+    -32.28125,
+    -30.421875,
+    -32.34375,
+    -32.03125,
+    -32.5625,
+    -33.03125,
+    -31.109375,
+    -30.921875
+  ],
+  "latency_ms_avg": 11.256465210017268,
+  "latency_ms_min": 10.514147999856505,
+  "latency_ms_max": 18.325312999877497,
+  "latency_ms_p50": 10.96321800014266,
+  "latency_ms_p90": 12.080781899749127,
+  "latency_ms_p95": 12.396417600120913,
+  "latency_ms_p99": 12.58176958963307,
+  "throughput_samples_per_s": 355.35134035152976,
+  "throughput_tokens_per_s": 22742.485782497904
+}
+====================================================================================================
+Saved:
+  c9_benchmark_perf_compare_results.json
+  c9_benchmark_perf_compare_results.csv
+====================================================================================================
+SUMMARY
+FP32_ORIGINAL_CUDA_EP                         avg=6.066 ms  p50=5.686 ms  p95=8.131 ms  tok/s=42205.8
+INT8_QDQ_TRT_EP_level0_ws512m                 avg=7.847 ms  p50=7.187 ms  p95=9.460 ms  tok/s=32622.0
+FP32_ORIGINAL_TRT_FP16_EP_level0_ws512m       avg=11.256 ms  p50=10.963 ms  p95=12.396 ms  tok/s=22742.5
+INT8_QDQ_CUDA_EP                              avg=15.307 ms  p50=14.824 ms  p95=17.315 ms  tok/s=16724.4
+INT8_QDQ_CPU_EP                               avg=154.721 ms  p50=149.071 ms  p95=193.743 ms  tok/s=1654.6

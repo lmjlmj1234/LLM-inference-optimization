@@ -1,0 +1,23 @@
+{
+  "dtype": "fp16",
+  "batch_sizes": [
+    1
+  ],
+  "seq_lens": [
+    32
+  ],
+  "max_new_tokens": 4,
+  "warmup": 2,
+  "repeat": 2,
+  "vocab_size": 32000,
+  "max_seq_len": 512,
+  "hidden_size": 256,
+  "num_layers": 2,
+  "num_heads": 4,
+  "out_dir": "benchmarks/results",
+  "run_name": "smoke_test",
+  "seed": 0,
+  "run_id": "20260423_163217_fp16_bs1_seq32_nt4_h256_L2_H4_smoke_test",
+  "timestamp": "2026-04-23T16:32:17.315511",
+  "device": "cuda"
+}

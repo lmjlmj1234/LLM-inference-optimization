@@ -1,0 +1,2 @@
+dtype,batch,seq_len,new_tokens,prefill_ms,no_cache_decode_s,kv_cache_decode_s,no_cache_tokens_s,kv_cache_tokens_s,no_cache_tpot_ms,kv_cache_tpot_ms,speedup_vs_no_cache,peak_alloc_MB,peak_reserved_MB
+fp32,1,64,8,1.348,0.0126,0.0072,636.54,1104.55,1.571,0.905,1.735,95.9,114.0

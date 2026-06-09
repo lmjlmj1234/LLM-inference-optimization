@@ -1,0 +1,1546 @@
+ONNX Runtime: 1.23.2
+Available providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+MODEL_ID: distilgpt2
+SEED: 20260513
+BATCH: 4
+PROMPT_LEN: 64
+GENERATE_LEN: 64
+VOCAB_SIZE: 50257
+WARMUP: 3
+ITERS: 10
+TRT_BUILDER_LEVEL: 1
+TRT_WORKSPACE_MB: 512
+[SKIP] ONNX dir already exists: onnx_kv_distilgpt2
+====================================================================================================
+ONNX model candidates in onnx_kv_distilgpt2
+  onnx_kv_distilgpt2/decode_model.onnx
+    has_past_input: True has_present_output: True
+    inputs: ['input_ids', 'position_ids', 'past.0.key', 'past.0.value', 'past.1.key', 'past.1.value', 'past.2.key', 'past.2.value', 'past.3.key', 'past.3.value', 'past.4.key', 'past.4.value'] ...
+    outputs: ['logits', 'present.0.key', 'present.0.value', 'present.1.key', 'present.1.value', 'present.2.key', 'present.2.value', 'present.3.key', 'present.3.value', 'present.4.key', 'present.4.value', 'present.5.key'] ...
+  onnx_kv_distilgpt2/prefill_model.onnx
+    has_past_input: False has_present_output: True
+    inputs: ['input_ids', 'position_ids'] 
+    outputs: ['logits', 'present.0.key', 'present.0.value', 'present.1.key', 'present.1.value', 'present.2.key', 'present.2.value', 'present.3.key', 'present.3.value', 'present.4.key', 'present.4.value', 'present.5.key'] ...
+PREFILL FP32: onnx_kv_distilgpt2/prefill_model.onnx
+DECODE  FP32: onnx_kv_distilgpt2/decode_model.onnx
+[INFO] FP16 ONNX full graph conversion is disabled.
+[INFO] INT8 QDQ quantization is disabled.
+[SKIP] Mixed FP16 decode model already exists: onnx_kv_distilgpt2/mixed_fp16_keep_sensitive_fp32/decode_model.onnx
+DECODE MIXED FP16 KEEP SENSITIVE FP32: onnx_kv_distilgpt2/mixed_fp16_keep_sensitive_fp32/decode_model.onnx
+====================================================================================================
+CASE: FP32_KV_CPU
+PREFILL: onnx_kv_distilgpt2/prefill_model.onnx
+DECODE : onnx_kv_distilgpt2/decode_model.onnx
+PREFILL PROVIDERS: ['CPUExecutionProvider']
+DECODE  PROVIDERS: ['CPUExecutionProvider']
+DISABLE_ORT_OPT: False
+prefill active providers: ['CPUExecutionProvider']
+decode  active providers: ['CPUExecutionProvider']
+[CORRECTNESS_SESSION_MAP] saved case: FP32_KV_CPU
+[CORRECTNESS_SESSION_MAP] current cases: ['FP32_KV_CPU']
+Prefill inputs:
+  input_ids ['batch', 'sequence'] tensor(int64)
+  position_ids ['batch', 'sequence'] tensor(int64)
+Prefill outputs:
+  logits ['batch', 'sequence', 50257] tensor(float)
+  present.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.3.key ['batch', 12, 'past_sequence', 64] tensor(float)
+Decode inputs:
+  input_ids ['batch', 'decode_sequence'] tensor(int64)
+  position_ids ['batch', 'decode_sequence'] tensor(int64)
+  past.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.3.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.3.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.4.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.4.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.5.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.5.value ['batch', 12, 'past_sequence', 64] tensor(float)
+Decode outputs:
+  logits ['batch', 'decode_sequence', 50257] tensor(float)
+  present.0.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.0.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.1.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.1.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.2.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.2.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.3.key ['batch', 12, 'total_sequence', 64] tensor(float)
+[BASELINE] Running current backend correctness sample: FP32_KV_CPU
+[BASELINE] Creating ONNX CPU baseline sessions.
+[BASELINE] CPU baseline prefill active providers: ['CPUExecutionProvider']
+[BASELINE] CPU baseline decode  active providers: ['CPUExecutionProvider']
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+RESULT OK:
+{
+  "name": "FP32_KV_CPU",
+  "status": "OK",
+  "prefill_model": "onnx_kv_distilgpt2/prefill_model.onnx",
+  "decode_model": "onnx_kv_distilgpt2/decode_model.onnx",
+  "requested_providers": [
+    "CPUExecutionProvider"
+  ],
+  "requested_prefill_providers": [
+    "CPUExecutionProvider"
+  ],
+  "requested_decode_providers": [
+    "CPUExecutionProvider"
+  ],
+  "prefill_active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "decode_active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "disable_ort_opt": false,
+  "prefill_session_create_ms": 1979.6717529998205,
+  "decode_session_create_ms": 2028.4663219999857,
+  "warmup": 3,
+  "iters": 10,
+  "seed": 20260513,
+  "batch": 4,
+  "prompt_len": 64,
+  "generate_len": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "generated_shape": [
+    4,
+    65
+  ],
+  "generated_first_row_first16": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "last_logits_shape": [
+    4,
+    50257
+  ],
+  "baseline_correctness_enabled": true,
+  "baseline_name": "ONNX_FP32_CPU",
+  "baseline_note": "Numerical correctness is evaluated against the same exported ONNX models running on CPUExecutionProvider. This avoids PyTorch/HuggingFace online loading and guarantees identical ONNX weights across compared backends.",
+  "baseline_prefill_active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "baseline_decode_active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "baseline_prefill_session_create_ms": 2069.542019000437,
+  "baseline_decode_session_create_ms": 1870.1519299993379,
+  "baseline_prefill_profile_file": "ort_profile_FP32_KV_CPU_baseline_cpu_prefill_2026-05-19_11-15-01.json",
+  "baseline_decode_profile_file": "ort_profile_FP32_KV_CPU_baseline_cpu_decode_2026-05-19_11-15-04.json",
+  "current_generated_first_row_first16_correctness_run": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "baseline_generated_first_row_first16": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "baseline_compare_available": true,
+  "baseline_max_abs_diff": 0.0,
+  "baseline_mean_abs_diff": 0.0,
+  "baseline_cosine_similarity": 1.0,
+  "baseline_top1_match": true,
+  "baseline_top5_overlap_avg": 1.0,
+  "generated_compare_available": true,
+  "generated_exact_match": true,
+  "generated_token_mismatch_count": 0,
+  "generated_prefix_match_len": 65,
+  "trt_enabled": false,
+  "cuda_enabled": false,
+  "cpu_fallback_enabled": true,
+  "provider_fallback_risk": "Low",
+  "provider_behavior_note": "Active providers indicate which EPs are available to the session. ONNX Runtime may still partition the graph and fall back for unsupported nodes.",
+  "memory_transfer_risk": "Low",
+  "memory_transfer_note": "CPU-only execution, no host-device transfer overhead.",
+  "memcpy_nodes_auto_detected": null,
+  "memcpy_profile_events": null,
+  "graph_optimization_level": "ORT_ENABLE_ALL",
+  "prefill_graph_optimization_level": "ORT_ENABLE_ALL",
+  "decode_graph_optimization_level": "ORT_ENABLE_ALL",
+  "graph_optimization_note": "ORT graph optimization can improve FP32 CPU/CUDA performance. For TensorRT decode-only, the original FP32 ONNX graph is preserved and TensorRT performs FP16 engine optimization internally.",
+  "calibration_required": false,
+  "graph_conversion_required": false,
+  "trt_profile_required": false,
+  "deployment_complexity": "Low",
+  "deployment_complexity_note": "FP32 CPU baseline. No calibration or graph conversion required.",
+  "prefill_profile_file": "ort_profile_FP32_KV_CPU_prefill_2026-05-19_11-14-57.json",
+  "decode_profile_file": "ort_profile_FP32_KV_CPU_decode_2026-05-19_11-14-59.json",
+  "prefill_memcpy_profile_events": 0,
+  "decode_memcpy_profile_events": 0,
+  "total_memcpy_profile_events": 0,
+  "prefill_ms_avg": 189.8666979999689,
+  "prefill_ms_p50": 151.14656800005832,
+  "prefill_ms_p95": 347.4618828995517,
+  "decode_total_ms_avg": 843.9089111012436,
+  "decode_ms_per_token_avg": 13.18607673595693,
+  "decode_ms_per_token_p50": 13.040929562535553,
+  "decode_ms_per_token_p95": 14.408138695324624,
+  "end_to_end_ms_avg": 1033.7756091012125,
+  "end_to_end_ms_p50": 989.4842235021315,
+  "end_to_end_ms_p95": 1259.8614211046424,
+  "decode_tokens_per_s_per_sequence": 75.83756867371429,
+  "decode_tokens_per_s_total_batch": 303.35027469485715,
+  "e2e_generated_tokens_per_s_total_batch": 247.6359451182758
+}
+====================================================================================================
+CASE: FP32_KV_CUDA
+PREFILL: onnx_kv_distilgpt2/prefill_model.onnx
+DECODE : onnx_kv_distilgpt2/decode_model.onnx
+PREFILL PROVIDERS: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+DECODE  PROVIDERS: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+DISABLE_ORT_OPT: False
+[0;93m2026-05-19 11:15:42.638501826 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 6 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+prefill active providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+decode  active providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[CORRECTNESS_SESSION_MAP] saved case: FP32_KV_CUDA
+[CORRECTNESS_SESSION_MAP] current cases: ['FP32_KV_CPU', 'FP32_KV_CUDA']
+Prefill inputs:
+  input_ids ['batch', 'sequence'] tensor(int64)
+  position_ids ['batch', 'sequence'] tensor(int64)
+Prefill outputs:
+  logits ['batch', 'sequence', 50257] tensor(float)
+  present.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.3.key ['batch', 12, 'past_sequence', 64] tensor(float)
+Decode inputs:
+  input_ids ['batch', 'decode_sequence'] tensor(int64)
+  position_ids ['batch', 'decode_sequence'] tensor(int64)
+  past.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.3.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.3.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.4.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.4.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.5.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.5.value ['batch', 12, 'past_sequence', 64] tensor(float)
+Decode outputs:
+  logits ['batch', 'decode_sequence', 50257] tensor(float)
+  present.0.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.0.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.1.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.1.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.2.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.2.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.3.key ['batch', 12, 'total_sequence', 64] tensor(float)
+[BASELINE] Running current backend correctness sample: FP32_KV_CUDA
+[BASELINE] Creating ONNX CPU baseline sessions.
+[BASELINE] CPU baseline prefill active providers: ['CPUExecutionProvider']
+[BASELINE] CPU baseline decode  active providers: ['CPUExecutionProvider']
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+RESULT OK:
+{
+  "name": "FP32_KV_CUDA",
+  "status": "OK",
+  "prefill_model": "onnx_kv_distilgpt2/prefill_model.onnx",
+  "decode_model": "onnx_kv_distilgpt2/decode_model.onnx",
+  "requested_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "requested_prefill_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "requested_decode_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "prefill_active_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "decode_active_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "disable_ort_opt": false,
+  "prefill_session_create_ms": 2242.4672479992296,
+  "decode_session_create_ms": 1766.7885720002232,
+  "warmup": 3,
+  "iters": 10,
+  "seed": 20260513,
+  "batch": 4,
+  "prompt_len": 64,
+  "generate_len": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "generated_shape": [
+    4,
+    65
+  ],
+  "generated_first_row_first16": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "last_logits_shape": [
+    4,
+    50257
+  ],
+  "baseline_correctness_enabled": true,
+  "baseline_name": "ONNX_FP32_CPU",
+  "baseline_note": "Numerical correctness is evaluated against the same exported ONNX models running on CPUExecutionProvider. This avoids PyTorch/HuggingFace online loading and guarantees identical ONNX weights across compared backends.",
+  "baseline_prefill_active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "baseline_decode_active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "baseline_prefill_session_create_ms": 2172.0797480002147,
+  "baseline_decode_session_create_ms": 2028.1606230000762,
+  "baseline_prefill_profile_file": "ort_profile_FP32_KV_CUDA_baseline_cpu_prefill_2026-05-19_11-15-46.json",
+  "baseline_decode_profile_file": "ort_profile_FP32_KV_CUDA_baseline_cpu_decode_2026-05-19_11-15-49.json",
+  "current_generated_first_row_first16_correctness_run": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "baseline_generated_first_row_first16": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "baseline_compare_available": true,
+  "baseline_max_abs_diff": 0.0019313395023345947,
+  "baseline_mean_abs_diff": 0.000311816023895517,
+  "baseline_cosine_similarity": 0.9999997487882369,
+  "baseline_top1_match": true,
+  "baseline_top5_overlap_avg": 1.0,
+  "generated_compare_available": true,
+  "generated_exact_match": true,
+  "generated_token_mismatch_count": 0,
+  "generated_prefix_match_len": 65,
+  "trt_enabled": false,
+  "cuda_enabled": true,
+  "cpu_fallback_enabled": true,
+  "provider_fallback_risk": "Medium",
+  "provider_behavior_note": "Active providers indicate which EPs are available to the session. ONNX Runtime may still partition the graph and fall back for unsupported nodes.",
+  "memory_transfer_risk": "Medium",
+  "memory_transfer_note": "GPU execution with CPU fallback available. ORT may insert Memcpy nodes when tensors cross device boundaries. This is especially relevant for decode loops.",
+  "memcpy_nodes_auto_detected": null,
+  "memcpy_profile_events": null,
+  "graph_optimization_level": "ORT_ENABLE_ALL",
+  "prefill_graph_optimization_level": "ORT_ENABLE_ALL",
+  "decode_graph_optimization_level": "ORT_ENABLE_ALL",
+  "graph_optimization_note": "ORT graph optimization can improve FP32 CPU/CUDA performance. For TensorRT decode-only, the original FP32 ONNX graph is preserved and TensorRT performs FP16 engine optimization internally.",
+  "calibration_required": false,
+  "graph_conversion_required": false,
+  "trt_profile_required": false,
+  "deployment_complexity": "Low-Medium",
+  "deployment_complexity_note": "FP32 CUDA baseline. No calibration or graph conversion required, but GPU runtime and possible fallback behavior should be checked.",
+  "prefill_profile_file": "ort_profile_FP32_KV_CUDA_prefill_2026-05-19_11-15-40.json",
+  "decode_profile_file": "ort_profile_FP32_KV_CUDA_decode_2026-05-19_11-15-42.json",
+  "prefill_memcpy_profile_events": 84,
+  "decode_memcpy_profile_events": 0,
+  "total_memcpy_profile_events": 84,
+  "prefill_ms_avg": 15.729207499771292,
+  "prefill_ms_p50": 15.157711499796278,
+  "prefill_ms_p95": 18.578632049866428,
+  "decode_total_ms_avg": 614.1459614998894,
+  "decode_ms_per_token_avg": 9.596030648435772,
+  "decode_ms_per_token_p50": 9.633332523421245,
+  "decode_ms_per_token_p95": 10.288374927347377,
+  "end_to_end_ms_avg": 629.8751689996607,
+  "end_to_end_ms_p50": 631.6806699987865,
+  "end_to_end_ms_p95": 674.2147830997965,
+  "decode_tokens_per_s_per_sequence": 104.20975470342083,
+  "decode_tokens_per_s_total_batch": 416.8390188136833,
+  "e2e_generated_tokens_per_s_total_batch": 406.4297381440955
+}
+[TRT-DECODE-ONLY] profile min:
+  input_ids:4x1,position_ids:4x1,past.0.key:4x12x64x64,past.0.value:4x12x64x64,past.1.key:4x12x64x64,past.1.value:4x12x64x64,past.2.key:4x12x64x64,past.2.value:4x12x64x64,past.3.key:4x12x64x64,past.3.value:4x12x64x64,past.4.key:4x12x64x64,past.4.value:4x12x64x64,past.5.key:4x12x64x64,past.5.value:4x12x64x64
+[TRT-DECODE-ONLY] profile opt:
+  input_ids:4x1,position_ids:4x1,past.0.key:4x12x96x64,past.0.value:4x12x96x64,past.1.key:4x12x96x64,past.1.value:4x12x96x64,past.2.key:4x12x96x64,past.2.value:4x12x96x64,past.3.key:4x12x96x64,past.3.value:4x12x96x64,past.4.key:4x12x96x64,past.4.value:4x12x96x64,past.5.key:4x12x96x64,past.5.value:4x12x96x64
+[TRT-DECODE-ONLY] profile max:
+  input_ids:4x1,position_ids:4x1,past.0.key:4x12x127x64,past.0.value:4x12x127x64,past.1.key:4x12x127x64,past.1.value:4x12x127x64,past.2.key:4x12x127x64,past.2.value:4x12x127x64,past.3.key:4x12x127x64,past.3.value:4x12x127x64,past.4.key:4x12x127x64,past.4.value:4x12x127x64,past.5.key:4x12x127x64,past.5.value:4x12x127x64
+====================================================================================================
+CASE: FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY
+PREFILL: onnx_kv_distilgpt2/prefill_model.onnx
+DECODE : onnx_kv_distilgpt2/decode_model.onnx
+PREFILL PROVIDERS: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+DECODE  PROVIDERS: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+DISABLE_ORT_OPT: False
+[0;93m2026-05-19 11:16:25.500528684 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 6 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[0;93m2026-05-19 11:16:29.811084800 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-19 03:16:29 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-19 11:16:29.811132575 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-19 03:16:29 WARNING] ModelImporter.cpp:739: Make sure input position_ids has Int64 binding.[m
+[0;93m2026-05-19 11:16:30.416199735 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-19 03:16:30 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-19 11:16:30.416247721 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-19 03:16:30 WARNING] ModelImporter.cpp:739: Make sure input position_ids has Int64 binding.[m
+prefill active providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+decode  active providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+[CORRECTNESS_SESSION_MAP] saved case: FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY
+[CORRECTNESS_SESSION_MAP] current cases: ['FP32_KV_CPU', 'FP32_KV_CUDA', 'FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY']
+Prefill inputs:
+  input_ids ['batch', 'sequence'] tensor(int64)
+  position_ids ['batch', 'sequence'] tensor(int64)
+Prefill outputs:
+  logits ['batch', 'sequence', 50257] tensor(float)
+  present.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.3.key ['batch', 12, 'past_sequence', 64] tensor(float)
+Decode inputs:
+  input_ids ['batch', 'decode_sequence'] tensor(int64)
+  position_ids ['batch', 'decode_sequence'] tensor(int64)
+  past.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.3.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.3.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.4.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.4.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.5.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.5.value ['batch', 12, 'past_sequence', 64] tensor(float)
+Decode outputs:
+  logits ['batch', 'decode_sequence', 50257] tensor(float)
+  present.0.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.0.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.1.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.1.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.2.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.2.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.3.key ['batch', 12, 'total_sequence', 64] tensor(float)
+[BASELINE] Running current backend correctness sample: FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY
+[BASELINE] Creating ONNX CPU baseline sessions.
+[BASELINE] CPU baseline prefill active providers: ['CPUExecutionProvider']
+[BASELINE] CPU baseline decode  active providers: ['CPUExecutionProvider']
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+RESULT OK:
+{
+  "name": "FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY",
+  "status": "OK",
+  "prefill_model": "onnx_kv_distilgpt2/prefill_model.onnx",
+  "decode_model": "onnx_kv_distilgpt2/decode_model.onnx",
+  "requested_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "requested_prefill_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "requested_decode_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "prefill_active_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "decode_active_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "disable_ort_opt": false,
+  "prefill_session_create_ms": 3328.9030989999446,
+  "decode_session_create_ms": 9744.1605970007,
+  "warmup": 3,
+  "iters": 10,
+  "seed": 20260513,
+  "batch": 4,
+  "prompt_len": 64,
+  "generate_len": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "generated_shape": [
+    4,
+    65
+  ],
+  "generated_first_row_first16": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "last_logits_shape": [
+    4,
+    50257
+  ],
+  "baseline_correctness_enabled": true,
+  "baseline_name": "ONNX_FP32_CPU",
+  "baseline_note": "Numerical correctness is evaluated against the same exported ONNX models running on CPUExecutionProvider. This avoids PyTorch/HuggingFace online loading and guarantees identical ONNX weights across compared backends.",
+  "baseline_prefill_active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "baseline_decode_active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "baseline_prefill_session_create_ms": 4003.3340540003337,
+  "baseline_decode_session_create_ms": 2295.6050259999756,
+  "baseline_prefill_profile_file": "ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY_baseline_cpu_prefill_2026-05-19_11-16-35.json",
+  "baseline_decode_profile_file": "ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY_baseline_cpu_decode_2026-05-19_11-16-39.json",
+  "current_generated_first_row_first16_correctness_run": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "baseline_generated_first_row_first16": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "baseline_compare_available": true,
+  "baseline_max_abs_diff": 0.001909106969833374,
+  "baseline_mean_abs_diff": 0.00033382768742740154,
+  "baseline_cosine_similarity": 0.9999997122045206,
+  "baseline_top1_match": true,
+  "baseline_top5_overlap_avg": 1.0,
+  "generated_compare_available": true,
+  "generated_exact_match": true,
+  "generated_token_mismatch_count": 0,
+  "generated_prefix_match_len": 65,
+  "trt_enabled": true,
+  "cuda_enabled": true,
+  "cpu_fallback_enabled": true,
+  "provider_fallback_risk": "Medium",
+  "provider_behavior_note": "Active providers indicate which EPs are available to the session. ONNX Runtime may still partition the graph and fall back for unsupported nodes.",
+  "memory_transfer_risk": "Medium",
+  "memory_transfer_note": "GPU execution with CPU fallback available. ORT may insert Memcpy nodes when tensors cross device boundaries. This is especially relevant for decode loops.",
+  "memcpy_nodes_auto_detected": null,
+  "memcpy_profile_events": null,
+  "graph_optimization_level": "ORT_ENABLE_ALL",
+  "prefill_graph_optimization_level": "ORT_ENABLE_ALL",
+  "decode_graph_optimization_level": "ORT_ENABLE_ALL",
+  "graph_optimization_note": "ORT graph optimization can improve FP32 CPU/CUDA performance. For TensorRT decode-only, the original FP32 ONNX graph is preserved and TensorRT performs FP16 engine optimization internally.",
+  "calibration_required": false,
+  "graph_conversion_required": false,
+  "trt_profile_required": true,
+  "deployment_complexity": "Medium",
+  "deployment_complexity_note": "TensorRT FP16 decode-only. No INT8 calibration or FP16 ONNX conversion required, but TensorRT dynamic shape profiles and engine cache are required.",
+  "prefill_profile_file": "ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY_prefill_2026-05-19_11-16-22.json",
+  "decode_profile_file": "ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY_decode_2026-05-19_11-16-25.json",
+  "prefill_memcpy_profile_events": 84,
+  "decode_memcpy_profile_events": 0,
+  "total_memcpy_profile_events": 84,
+  "prefill_ms_avg": 13.955712100050732,
+  "prefill_ms_p50": 13.652980499955447,
+  "prefill_ms_p95": 16.45067489989742,
+  "decode_total_ms_avg": 312.6115438990382,
+  "decode_ms_per_token_avg": 4.884555373422472,
+  "decode_ms_per_token_p50": 4.880707624991487,
+  "decode_ms_per_token_p95": 5.053436382814169,
+  "end_to_end_ms_avg": 326.56725599908896,
+  "end_to_end_ms_p50": 326.8041639976218,
+  "end_to_end_ms_p95": 336.8411335498877,
+  "decode_tokens_per_s_per_sequence": 204.72692467386807,
+  "decode_tokens_per_s_total_batch": 818.9076986954723,
+  "e2e_generated_tokens_per_s_total_batch": 783.9120282185124
+}
+[TRT-DECODE-ONLY] profile min:
+  input_ids:4x1,position_ids:4x1,past.0.key:4x12x64x64,past.0.value:4x12x64x64,past.1.key:4x12x64x64,past.1.value:4x12x64x64,past.2.key:4x12x64x64,past.2.value:4x12x64x64,past.3.key:4x12x64x64,past.3.value:4x12x64x64,past.4.key:4x12x64x64,past.4.value:4x12x64x64,past.5.key:4x12x64x64,past.5.value:4x12x64x64
+[TRT-DECODE-ONLY] profile opt:
+  input_ids:4x1,position_ids:4x1,past.0.key:4x12x96x64,past.0.value:4x12x96x64,past.1.key:4x12x96x64,past.1.value:4x12x96x64,past.2.key:4x12x96x64,past.2.value:4x12x96x64,past.3.key:4x12x96x64,past.3.value:4x12x96x64,past.4.key:4x12x96x64,past.4.value:4x12x96x64,past.5.key:4x12x96x64,past.5.value:4x12x96x64
+[TRT-DECODE-ONLY] profile max:
+  input_ids:4x1,position_ids:4x1,past.0.key:4x12x127x64,past.0.value:4x12x127x64,past.1.key:4x12x127x64,past.1.value:4x12x127x64,past.2.key:4x12x127x64,past.2.value:4x12x127x64,past.3.key:4x12x127x64,past.3.value:4x12x127x64,past.4.key:4x12x127x64,past.4.value:4x12x127x64,past.5.key:4x12x127x64,past.5.value:4x12x127x64
+====================================================================================================
+CASE: FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY
+PREFILL: onnx_kv_distilgpt2/prefill_model.onnx
+DECODE : onnx_kv_distilgpt2/decode_model.onnx
+PREFILL PROVIDERS: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+DECODE  PROVIDERS: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+DISABLE_ORT_OPT: False
+[0;93m2026-05-19 11:16:53.204375396 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 6 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[0;93m2026-05-19 11:16:57.483714914 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-19 03:16:57 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-19 11:16:57.483760672 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-19 03:16:57 WARNING] ModelImporter.cpp:739: Make sure input position_ids has Int64 binding.[m
+[0;93m2026-05-19 11:16:58.255656513 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-19 03:16:58 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-19 11:16:58.255693591 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-19 03:16:58 WARNING] ModelImporter.cpp:739: Make sure input position_ids has Int64 binding.[m
+prefill active providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+decode  active providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+[CORRECTNESS_SESSION_MAP] saved case: FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY
+[CORRECTNESS_SESSION_MAP] current cases: ['FP32_KV_CPU', 'FP32_KV_CUDA', 'FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY', 'FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY']
+Prefill inputs:
+  input_ids ['batch', 'sequence'] tensor(int64)
+  position_ids ['batch', 'sequence'] tensor(int64)
+Prefill outputs:
+  logits ['batch', 'sequence', 50257] tensor(float)
+  present.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.3.key ['batch', 12, 'past_sequence', 64] tensor(float)
+Decode inputs:
+  input_ids ['batch', 'decode_sequence'] tensor(int64)
+  position_ids ['batch', 'decode_sequence'] tensor(int64)
+  past.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.3.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.3.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.4.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.4.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.5.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.5.value ['batch', 12, 'past_sequence', 64] tensor(float)
+Decode outputs:
+  logits ['batch', 'decode_sequence', 50257] tensor(float)
+  present.0.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.0.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.1.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.1.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.2.key ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.2.value ['batch', 12, 'total_sequence', 64] tensor(float)
+  present.3.key ['batch', 12, 'total_sequence', 64] tensor(float)
+[BASELINE] Running current backend correctness sample: FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY
+[BASELINE] Creating ONNX CPU baseline sessions.
+[BASELINE] CPU baseline prefill active providers: ['CPUExecutionProvider']
+[BASELINE] CPU baseline decode  active providers: ['CPUExecutionProvider']
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+RESULT OK:
+{
+  "name": "FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY",
+  "status": "OK",
+  "prefill_model": "onnx_kv_distilgpt2/prefill_model.onnx",
+  "decode_model": "onnx_kv_distilgpt2/decode_model.onnx",
+  "requested_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "requested_prefill_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "requested_decode_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "prefill_active_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "decode_active_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "disable_ort_opt": false,
+  "prefill_session_create_ms": 1642.0325709996177,
+  "decode_session_create_ms": 6987.036270000317,
+  "warmup": 3,
+  "iters": 10,
+  "seed": 20260513,
+  "batch": 4,
+  "prompt_len": 64,
+  "generate_len": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "generated_shape": [
+    4,
+    65
+  ],
+  "generated_first_row_first16": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "last_logits_shape": [
+    4,
+    50257
+  ],
+  "baseline_correctness_enabled": true,
+  "baseline_name": "ONNX_FP32_CPU",
+  "baseline_note": "Numerical correctness is evaluated against the same exported ONNX models running on CPUExecutionProvider. This avoids PyTorch/HuggingFace online loading and guarantees identical ONNX weights across compared backends.",
+  "baseline_prefill_active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "baseline_decode_active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "baseline_prefill_session_create_ms": 1801.1476190004032,
+  "baseline_decode_session_create_ms": 2049.8736310000822,
+  "baseline_prefill_profile_file": "ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY_baseline_cpu_prefill_2026-05-19_11-17-01.json",
+  "baseline_decode_profile_file": "ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY_baseline_cpu_decode_2026-05-19_11-17-02.json",
+  "current_generated_first_row_first16_correctness_run": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "baseline_generated_first_row_first16": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "baseline_compare_available": true,
+  "baseline_max_abs_diff": 1.690696358680725,
+  "baseline_mean_abs_diff": 0.08747108280658722,
+  "baseline_cosine_similarity": 0.9233392645389626,
+  "baseline_top1_match": false,
+  "baseline_top5_overlap_avg": 0.85,
+  "generated_compare_available": true,
+  "generated_exact_match": false,
+  "generated_token_mismatch_count": 2,
+  "generated_prefix_match_len": 63,
+  "trt_enabled": true,
+  "cuda_enabled": true,
+  "cpu_fallback_enabled": true,
+  "provider_fallback_risk": "Medium",
+  "provider_behavior_note": "Active providers indicate which EPs are available to the session. ONNX Runtime may still partition the graph and fall back for unsupported nodes.",
+  "memory_transfer_risk": "Medium",
+  "memory_transfer_note": "GPU execution with CPU fallback available. ORT may insert Memcpy nodes when tensors cross device boundaries. This is especially relevant for decode loops.",
+  "memcpy_nodes_auto_detected": null,
+  "memcpy_profile_events": null,
+  "graph_optimization_level": "ORT_ENABLE_ALL",
+  "prefill_graph_optimization_level": "ORT_ENABLE_ALL",
+  "decode_graph_optimization_level": "ORT_ENABLE_ALL",
+  "graph_optimization_note": "ORT graph optimization can improve FP32 CPU/CUDA performance. For TensorRT decode-only, the original FP32 ONNX graph is preserved and TensorRT performs FP16 engine optimization internally.",
+  "calibration_required": false,
+  "graph_conversion_required": false,
+  "trt_profile_required": true,
+  "deployment_complexity": "Medium",
+  "deployment_complexity_note": "TensorRT FP16 decode-only. No INT8 calibration or FP16 ONNX conversion required, but TensorRT dynamic shape profiles and engine cache are required.",
+  "prefill_profile_file": "ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY_prefill_2026-05-19_11-16-50.json",
+  "decode_profile_file": "ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY_decode_2026-05-19_11-16-53.json",
+  "prefill_memcpy_profile_events": 84,
+  "decode_memcpy_profile_events": 0,
+  "total_memcpy_profile_events": 84,
+  "prefill_ms_avg": 13.407317700148269,
+  "prefill_ms_p50": 12.960915999883582,
+  "prefill_ms_p95": 15.589651300342663,
+  "decode_total_ms_avg": 268.348318999233,
+  "decode_ms_per_token_avg": 4.192942484363016,
+  "decode_ms_per_token_p50": 4.151080148396602,
+  "decode_ms_per_token_p95": 4.434858023482491,
+  "end_to_end_ms_avg": 281.7556366993813,
+  "end_to_end_ms_p50": 278.46781899734196,
+  "end_to_end_ms_p95": 297.5659764500506,
+  "decode_tokens_per_s_per_sequence": 238.49599743601496,
+  "decode_tokens_per_s_total_batch": 953.9839897440598,
+  "e2e_generated_tokens_per_s_total_batch": 908.588743774233
+}
+[TRT-DECODE-ONLY] profile min:
+  input_ids:4x1,position_ids:4x1,past.0.key:4x12x64x64,past.0.value:4x12x64x64,past.1.key:4x12x64x64,past.1.value:4x12x64x64,past.2.key:4x12x64x64,past.2.value:4x12x64x64,past.3.key:4x12x64x64,past.3.value:4x12x64x64,past.4.key:4x12x64x64,past.4.value:4x12x64x64,past.5.key:4x12x64x64,past.5.value:4x12x64x64
+[TRT-DECODE-ONLY] profile opt:
+  input_ids:4x1,position_ids:4x1,past.0.key:4x12x96x64,past.0.value:4x12x96x64,past.1.key:4x12x96x64,past.1.value:4x12x96x64,past.2.key:4x12x96x64,past.2.value:4x12x96x64,past.3.key:4x12x96x64,past.3.value:4x12x96x64,past.4.key:4x12x96x64,past.4.value:4x12x96x64,past.5.key:4x12x96x64,past.5.value:4x12x96x64
+[TRT-DECODE-ONLY] profile max:
+  input_ids:4x1,position_ids:4x1,past.0.key:4x12x127x64,past.0.value:4x12x127x64,past.1.key:4x12x127x64,past.1.value:4x12x127x64,past.2.key:4x12x127x64,past.2.value:4x12x127x64,past.3.key:4x12x127x64,past.3.value:4x12x127x64,past.4.key:4x12x127x64,past.4.value:4x12x127x64,past.5.key:4x12x127x64,past.5.value:4x12x127x64
+====================================================================================================
+CASE: FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY
+PREFILL: onnx_kv_distilgpt2/prefill_model.onnx
+DECODE : onnx_kv_distilgpt2/mixed_fp16_keep_sensitive_fp32/decode_model.onnx
+PREFILL PROVIDERS: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+DECODE  PROVIDERS: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+DISABLE_ORT_OPT: False
+[0;93m2026-05-19 11:17:15.402611483 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 6 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[0;93m2026-05-19 11:17:18.352954683 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-19 03:17:18 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-19 11:17:18.352999159 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-19 03:17:18 WARNING] ModelImporter.cpp:739: Make sure input position_ids has Int64 binding.[m
+[0;93m2026-05-19 11:17:18.921066654 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-19 03:17:18 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-19 11:17:18.921105727 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-19 03:17:18 WARNING] ModelImporter.cpp:739: Make sure input position_ids has Int64 binding.[m
+prefill active providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+decode  active providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+[CORRECTNESS_SESSION_MAP] saved case: FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY
+[CORRECTNESS_SESSION_MAP] current cases: ['FP32_KV_CPU', 'FP32_KV_CUDA', 'FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY', 'FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY', 'FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY']
+Prefill inputs:
+  input_ids ['batch', 'sequence'] tensor(int64)
+  position_ids ['batch', 'sequence'] tensor(int64)
+Prefill outputs:
+  logits ['batch', 'sequence', 50257] tensor(float)
+  present.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  present.3.key ['batch', 12, 'past_sequence', 64] tensor(float)
+Decode inputs:
+  input_ids ['batch', 'decode_sequence'] tensor(int64)
+  position_ids ['batch', 'decode_sequence'] tensor(int64)
+  past.0.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.0.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.1.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.1.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.2.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.2.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.3.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.3.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.4.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.4.value ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.5.key ['batch', 12, 'past_sequence', 64] tensor(float)
+  past.5.value ['batch', 12, 'past_sequence', 64] tensor(float)
+Decode outputs:
+  logits ['batch', 'decode_sequence', 50257] tensor(float16)
+  present.0.key ['batch', 12, 'total_sequence', 64] tensor(float16)
+  present.0.value ['batch', 12, 'total_sequence', 64] tensor(float16)
+  present.1.key ['batch', 12, 'total_sequence', 64] tensor(float16)
+  present.1.value ['batch', 12, 'total_sequence', 64] tensor(float16)
+  present.2.key ['batch', 12, 'total_sequence', 64] tensor(float16)
+  present.2.value ['batch', 12, 'total_sequence', 64] tensor(float16)
+  present.3.key ['batch', 12, 'total_sequence', 64] tensor(float16)
+[BASELINE] Running current backend correctness sample: FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY
+[BASELINE] Creating ONNX CPU baseline sessions.
+[BASELINE] CPU baseline prefill active providers: ['CPUExecutionProvider']
+[BASELINE] CPU baseline decode  active providers: ['CPUExecutionProvider']
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[ORT_INPUT_DTYPE_FIX] past.0.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.0.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float16 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[ORT_INPUT_DTYPE_FIX] past.0.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.0.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float16 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[ORT_INPUT_DTYPE_FIX] past.0.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.0.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float16 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[ORT_INPUT_DTYPE_FIX] past.0.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.0.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float16 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[ORT_INPUT_DTYPE_FIX] past.0.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.0.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float16 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[ORT_INPUT_DTYPE_FIX] past.0.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.0.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float16 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[ORT_INPUT_DTYPE_FIX] past.0.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.0.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float16 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[ORT_INPUT_DTYPE_FIX] past.0.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.0.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float16 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+[DEBUG_DECODE] step= 0 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 64, 64) past0.dtype= float32 feed_past0.dtype= float32 past_seq_len= 64 decode_seq_len= 1 total_seq_len= 65
+[ORT_INPUT_DTYPE_FIX] past.0.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.0.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[DEBUG_DECODE] step= 1 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 65, 64) past0.dtype= float16 feed_past0.dtype= float32 past_seq_len= 65 decode_seq_len= 1 total_seq_len= 66
+[ORT_INPUT_DTYPE_FIX] past.0.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.0.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[DEBUG_DECODE] step= 2 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 66, 64) past0.dtype= float16 feed_past0.dtype= float32 past_seq_len= 66 decode_seq_len= 1 total_seq_len= 67
+[ORT_INPUT_DTYPE_FIX] past.0.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.0.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[DEBUG_DECODE] step= 3 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 67, 64) past0.dtype= float16 feed_past0.dtype= float32 past_seq_len= 67 decode_seq_len= 1 total_seq_len= 68
+[ORT_INPUT_DTYPE_FIX] past.0.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.0.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.1.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.2.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.3.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.4.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.key actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[ORT_INPUT_DTYPE_FIX] past.5.value actual= float16 expected= <class 'numpy.float32'> ort_type= tensor(float)
+[DEBUG_DECODE] step= 4 next_token.shape= (4, 1) attention_mask.shape= None position_ids.shape= (4, 1) past0.shape= (4, 12, 68, 64) past0.dtype= float16 feed_past0.dtype= float32 past_seq_len= 68 decode_seq_len= 1 total_seq_len= 69
+RESULT OK:
+{
+  "name": "FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY",
+  "status": "OK",
+  "prefill_model": "onnx_kv_distilgpt2/prefill_model.onnx",
+  "decode_model": "onnx_kv_distilgpt2/mixed_fp16_keep_sensitive_fp32/decode_model.onnx",
+  "requested_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "requested_prefill_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "requested_decode_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "prefill_active_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "decode_active_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "disable_ort_opt": false,
+  "prefill_session_create_ms": 1699.84190499963,
+  "decode_session_create_ms": 5123.458054999901,
+  "warmup": 3,
+  "iters": 10,
+  "seed": 20260513,
+  "batch": 4,
+  "prompt_len": 64,
+  "generate_len": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "generated_shape": [
+    4,
+    65
+  ],
+  "generated_first_row_first16": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "last_logits_shape": [
+    4,
+    50257
+  ],
+  "baseline_correctness_enabled": true,
+  "baseline_name": "ONNX_FP32_CPU",
+  "baseline_note": "Numerical correctness is evaluated against the same exported ONNX models running on CPUExecutionProvider. This avoids PyTorch/HuggingFace online loading and guarantees identical ONNX weights across compared backends.",
+  "baseline_prefill_active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "baseline_decode_active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "baseline_prefill_session_create_ms": 2072.0749350002734,
+  "baseline_decode_session_create_ms": 2237.095997999859,
+  "baseline_prefill_profile_file": "ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY_baseline_cpu_prefill_2026-05-19_11-17-21.json",
+  "baseline_decode_profile_file": "ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY_baseline_cpu_decode_2026-05-19_11-17-23.json",
+  "current_generated_first_row_first16_correctness_run": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "baseline_generated_first_row_first16": [
+    37753,
+    37753,
+    37753,
+    10825,
+    26276,
+    1786,
+    7582,
+    43687,
+    34622,
+    19942,
+    46806,
+    16180,
+    31038,
+    13652,
+    13652,
+    13652
+  ],
+  "baseline_compare_available": true,
+  "baseline_max_abs_diff": 0.01171875,
+  "baseline_mean_abs_diff": 0.0019559701904654503,
+  "baseline_cosine_similarity": 0.999990071570345,
+  "baseline_top1_match": true,
+  "baseline_top5_overlap_avg": 1.0,
+  "generated_compare_available": true,
+  "generated_exact_match": true,
+  "generated_token_mismatch_count": 0,
+  "generated_prefix_match_len": 65,
+  "trt_enabled": true,
+  "cuda_enabled": true,
+  "cpu_fallback_enabled": true,
+  "provider_fallback_risk": "Medium",
+  "provider_behavior_note": "Active providers indicate which EPs are available to the session. ONNX Runtime may still partition the graph and fall back for unsupported nodes.",
+  "memory_transfer_risk": "Medium",
+  "memory_transfer_note": "GPU execution with CPU fallback available. ORT may insert Memcpy nodes when tensors cross device boundaries. This is especially relevant for decode loops.",
+  "memcpy_nodes_auto_detected": null,
+  "memcpy_profile_events": null,
+  "graph_optimization_level": "ORT_ENABLE_ALL",
+  "prefill_graph_optimization_level": "ORT_ENABLE_ALL",
+  "decode_graph_optimization_level": "ORT_ENABLE_ALL",
+  "graph_optimization_note": "ORT graph optimization can improve FP32 CPU/CUDA performance. For TensorRT decode-only, the original FP32 ONNX graph is preserved and TensorRT performs FP16 engine optimization internally.",
+  "calibration_required": false,
+  "graph_conversion_required": false,
+  "trt_profile_required": true,
+  "deployment_complexity": "Medium",
+  "deployment_complexity_note": "TensorRT FP16 decode-only. No INT8 calibration or FP16 ONNX conversion required, but TensorRT dynamic shape profiles and engine cache are required.",
+  "prefill_profile_file": "ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY_prefill_2026-05-19_11-17-13.json",
+  "decode_profile_file": "ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY_decode_2026-05-19_11-17-15.json",
+  "prefill_memcpy_profile_events": 84,
+  "decode_memcpy_profile_events": 0,
+  "total_memcpy_profile_events": 84,
+  "prefill_ms_avg": 18.658503599999676,
+  "prefill_ms_p50": 19.610605999787367,
+  "prefill_ms_p95": 21.006221500101674,
+  "decode_total_ms_avg": 291.5158344008887,
+  "decode_ms_per_token_avg": 4.554934912513886,
+  "decode_ms_per_token_p50": 4.65041292190449,
+  "decode_ms_per_token_p95": 4.828317092209744,
+  "end_to_end_ms_avg": 310.1743380008884,
+  "end_to_end_ms_p50": 316.6698980021465,
+  "end_to_end_ms_p95": 328.7736871013749,
+  "decode_tokens_per_s_per_sequence": 219.54210525658118,
+  "decode_tokens_per_s_total_batch": 878.1684210263247,
+  "e2e_generated_tokens_per_s_total_batch": 825.342295078153
+}
+
+====================================================================================================
+[CORRECTNESS] Preparing correctness benchmark
+====================================================================================================
+
+[SESSION_MAP_DEBUG]
+num cases: 5
+----------------------------------------------------------------------------------------------------
+case: FP32_KV_CPU
+prefill_sess type: <class 'onnxruntime.capi.onnxruntime_inference_collection.InferenceSession'>
+decode_sess type: <class 'onnxruntime.capi.onnxruntime_inference_collection.InferenceSession'>
+prefill providers: ['CPUExecutionProvider']
+decode providers: ['CPUExecutionProvider']
+prefill_model: onnx_kv_distilgpt2/prefill_model.onnx
+decode_model: onnx_kv_distilgpt2/decode_model.onnx
+----------------------------------------------------------------------------------------------------
+case: FP32_KV_CUDA
+prefill_sess type: <class 'onnxruntime.capi.onnxruntime_inference_collection.InferenceSession'>
+decode_sess type: <class 'onnxruntime.capi.onnxruntime_inference_collection.InferenceSession'>
+prefill providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+decode providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+prefill_model: onnx_kv_distilgpt2/prefill_model.onnx
+decode_model: onnx_kv_distilgpt2/decode_model.onnx
+----------------------------------------------------------------------------------------------------
+case: FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY
+prefill_sess type: <class 'onnxruntime.capi.onnxruntime_inference_collection.InferenceSession'>
+decode_sess type: <class 'onnxruntime.capi.onnxruntime_inference_collection.InferenceSession'>
+prefill providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+decode providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+prefill_model: onnx_kv_distilgpt2/prefill_model.onnx
+decode_model: onnx_kv_distilgpt2/decode_model.onnx
+----------------------------------------------------------------------------------------------------
+case: FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY
+prefill_sess type: <class 'onnxruntime.capi.onnxruntime_inference_collection.InferenceSession'>
+decode_sess type: <class 'onnxruntime.capi.onnxruntime_inference_collection.InferenceSession'>
+prefill providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+decode providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+prefill_model: onnx_kv_distilgpt2/prefill_model.onnx
+decode_model: onnx_kv_distilgpt2/decode_model.onnx
+----------------------------------------------------------------------------------------------------
+case: FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY
+prefill_sess type: <class 'onnxruntime.capi.onnxruntime_inference_collection.InferenceSession'>
+decode_sess type: <class 'onnxruntime.capi.onnxruntime_inference_collection.InferenceSession'>
+prefill providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+decode providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+prefill_model: onnx_kv_distilgpt2/prefill_model.onnx
+decode_model: onnx_kv_distilgpt2/mixed_fp16_keep_sensitive_fp32/decode_model.onnx
+[AVAILABLE_CORRECTNESS_CASES] ['FP32_KV_CPU', 'FP32_KV_CUDA', 'FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY', 'FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY', 'FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY']
+[CORRECTNESS] Set GENERATE_LEN = 31
+[CORRECTNESS] max_new_tokens = 32
+[CORRECTNESS] prompts: 3
+[CORRECTNESS] baseline: FP32_KV_CUDA
+[CORRECTNESS] candidates: ['FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY', 'FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY', 'FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY']
+[CORRECTNESS] mode: locked
+
+====================================================================================================
+[CORRECTNESS] candidate: FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY
+====================================================================================================
+[CORRECTNESS] 1/3 id=case_001 category=qa
+[CORRECTNESS_PROMPT] id= case_001 top1_match_rate= 1.0 top5_contains_rate= 1.0 cosine_mean= 0.9999999068677425 cosine_min= 0.9999997019767761 first_mismatch_pos= -1
+[CORRECTNESS] 2/3 id=case_002 category=code
+[CORRECTNESS_PROMPT] id= case_002 top1_match_rate= 1.0 top5_contains_rate= 1.0 cosine_mean= 0.9999999068677425 cosine_min= 0.9999997019767761 first_mismatch_pos= -1
+[CORRECTNESS] 3/3 id=case_003 category=reasoning
+[CORRECTNESS_PROMPT] id= case_003 top1_match_rate= 1.0 top5_contains_rate= 1.0 cosine_mean= 0.9999999087303877 cosine_min= 0.9999995827674866 first_mismatch_pos= -1
+[CORRECTNESS] saved: correctness_smoke_test_locked_FP32_KV_CUDA_VS_FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY_summary.json
+[CORRECTNESS] saved: correctness_smoke_test_locked_FP32_KV_CUDA_VS_FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY_prompts.jsonl
+[CORRECTNESS] saved: correctness_smoke_test_locked_FP32_KV_CUDA_VS_FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY_steps.jsonl
+
+[CORRECTNESS_GLOBAL_SUMMARY]
+{
+  "num_prompts": 3,
+  "top1_match_rate_mean": 1.0,
+  "top1_match_rate_min": 1.0,
+  "top5_contains_rate_mean": 1.0,
+  "cosine_mean": 0.9999999074886242,
+  "cosine_min": 0.9999995827674866,
+  "prompt_with_mismatch_rate": 0.0,
+  "first_mismatch_pos_mean": -1.0,
+  "first_mismatch_pos_p50": -1.0,
+  "first_mismatch_pos_p90": -1.0,
+  "mismatch_by_step_top20": [],
+  "mismatch_by_ref_token_top20": [],
+  "category_summary": {
+    "qa": {
+      "num_prompts": 1,
+      "top1_match_rate_mean": 1.0,
+      "cosine_mean": 0.9999999068677425,
+      "prompt_with_mismatch_rate": 0.0
+    },
+    "code": {
+      "num_prompts": 1,
+      "top1_match_rate_mean": 1.0,
+      "cosine_mean": 0.9999999068677425,
+      "prompt_with_mismatch_rate": 0.0
+    },
+    "reasoning": {
+      "num_prompts": 1,
+      "top1_match_rate_mean": 1.0,
+      "cosine_mean": 0.9999999087303877,
+      "prompt_with_mismatch_rate": 0.0
+    }
+  }
+}
+
+====================================================================================================
+[CORRECTNESS] candidate: FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY
+====================================================================================================
+[CORRECTNESS] 1/3 id=case_001 category=qa
+[CORRECTNESS_PROMPT] id= case_001 top1_match_rate= 1.0 top5_contains_rate= 1.0 cosine_mean= 0.9999919272959232 cosine_min= 0.9999905824661255 first_mismatch_pos= -1
+[CORRECTNESS] 2/3 id=case_002 category=code
+[CORRECTNESS_PROMPT] id= case_002 top1_match_rate= 1.0 top5_contains_rate= 1.0 cosine_mean= 0.9999919664114714 cosine_min= 0.9999905824661255 first_mismatch_pos= -1
+[CORRECTNESS] 3/3 id=case_003 category=reasoning
+[CORRECTNESS_PROMPT] id= case_003 top1_match_rate= 1.0 top5_contains_rate= 1.0 cosine_mean= 0.9999919962137938 cosine_min= 0.9999911189079285 first_mismatch_pos= -1
+[CORRECTNESS] saved: correctness_smoke_test_locked_FP32_KV_CUDA_VS_FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY_summary.json
+[CORRECTNESS] saved: correctness_smoke_test_locked_FP32_KV_CUDA_VS_FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY_prompts.jsonl
+[CORRECTNESS] saved: correctness_smoke_test_locked_FP32_KV_CUDA_VS_FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY_steps.jsonl
+
+[CORRECTNESS_GLOBAL_SUMMARY]
+{
+  "num_prompts": 3,
+  "top1_match_rate_mean": 1.0,
+  "top1_match_rate_min": 1.0,
+  "top5_contains_rate_mean": 1.0,
+  "cosine_mean": 0.9999919633070627,
+  "cosine_min": 0.9999905824661255,
+  "prompt_with_mismatch_rate": 0.0,
+  "first_mismatch_pos_mean": -1.0,
+  "first_mismatch_pos_p50": -1.0,
+  "first_mismatch_pos_p90": -1.0,
+  "mismatch_by_step_top20": [],
+  "mismatch_by_ref_token_top20": [],
+  "category_summary": {
+    "qa": {
+      "num_prompts": 1,
+      "top1_match_rate_mean": 1.0,
+      "cosine_mean": 0.9999919272959232,
+      "prompt_with_mismatch_rate": 0.0
+    },
+    "code": {
+      "num_prompts": 1,
+      "top1_match_rate_mean": 1.0,
+      "cosine_mean": 0.9999919664114714,
+      "prompt_with_mismatch_rate": 0.0
+    },
+    "reasoning": {
+      "num_prompts": 1,
+      "top1_match_rate_mean": 1.0,
+      "cosine_mean": 0.9999919962137938,
+      "prompt_with_mismatch_rate": 0.0
+    }
+  }
+}
+
+====================================================================================================
+[CORRECTNESS] candidate: FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY
+====================================================================================================
+[CORRECTNESS] 1/3 id=case_001 category=qa
+[CORRECTNESS_PROMPT] id= case_001 top1_match_rate= 1.0 top5_contains_rate= 1.0 cosine_mean= 0.9999918807297945 cosine_min= 0.9999897480010986 first_mismatch_pos= -1
+[CORRECTNESS] 2/3 id=case_002 category=code
+[CORRECTNESS_PROMPT] id= case_002 top1_match_rate= 1.0 top5_contains_rate= 1.0 cosine_mean= 0.9999919701367617 cosine_min= 0.9999902844429016 first_mismatch_pos= -1
+[CORRECTNESS] 3/3 id=case_003 category=reasoning
+[CORRECTNESS_PROMPT] id= case_003 top1_match_rate= 1.0 top5_contains_rate= 1.0 cosine_mean= 0.9999919515103102 cosine_min= 0.9999905824661255 first_mismatch_pos= -1
+[CORRECTNESS] saved: correctness_smoke_test_locked_FP32_KV_CUDA_VS_FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY_summary.json
+[CORRECTNESS] saved: correctness_smoke_test_locked_FP32_KV_CUDA_VS_FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY_prompts.jsonl
+[CORRECTNESS] saved: correctness_smoke_test_locked_FP32_KV_CUDA_VS_FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY_steps.jsonl
+
+[CORRECTNESS_GLOBAL_SUMMARY]
+{
+  "num_prompts": 3,
+  "top1_match_rate_mean": 1.0,
+  "top1_match_rate_min": 1.0,
+  "top5_contains_rate_mean": 1.0,
+  "cosine_mean": 0.9999919341256222,
+  "cosine_min": 0.9999897480010986,
+  "prompt_with_mismatch_rate": 0.0,
+  "first_mismatch_pos_mean": -1.0,
+  "first_mismatch_pos_p50": -1.0,
+  "first_mismatch_pos_p90": -1.0,
+  "mismatch_by_step_top20": [],
+  "mismatch_by_ref_token_top20": [],
+  "category_summary": {
+    "qa": {
+      "num_prompts": 1,
+      "top1_match_rate_mean": 1.0,
+      "cosine_mean": 0.9999918807297945,
+      "prompt_with_mismatch_rate": 0.0
+    },
+    "code": {
+      "num_prompts": 1,
+      "top1_match_rate_mean": 1.0,
+      "cosine_mean": 0.9999919701367617,
+      "prompt_with_mismatch_rate": 0.0
+    },
+    "reasoning": {
+      "num_prompts": 1,
+      "top1_match_rate_mean": 1.0,
+      "cosine_mean": 0.9999919515103102,
+      "prompt_with_mismatch_rate": 0.0
+    }
+  }
+}
+[CORRECTNESS] Restore GENERATE_LEN = 64
+====================================================================================================
+Saved:
+  c11_llm_kv_prefill_decode_results.json
+  c11_llm_kv_prefill_decode_results.csv
+====================================================================================================
+SUMMARY
+FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY prefill=13.407 ms  decode/token=4.193 ms  decode tok/s batch=954.0  e2e=281.756 ms  e2e tok/s batch=908.6
+FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY prefill=18.659 ms  decode/token=4.555 ms  decode tok/s batch=878.2  e2e=310.174 ms  e2e tok/s batch=825.3
+FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY prefill=13.956 ms  decode/token=4.885 ms  decode tok/s batch=818.9  e2e=326.567 ms  e2e tok/s batch=783.9
+FP32_KV_CUDA                 prefill=15.729 ms  decode/token=9.596 ms  decode tok/s batch=416.8  e2e=629.875 ms  e2e tok/s batch=406.4
+FP32_KV_CPU                  prefill=189.867 ms  decode/token=13.186 ms  decode tok/s batch=303.4  e2e=1033.776 ms  e2e tok/s batch=247.6

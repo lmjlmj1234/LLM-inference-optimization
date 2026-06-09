@@ -1,0 +1,11 @@
+========================================================================================================================
+ort_profile_FP32_KV_CPU_baseline_cpu_decode_2026-05-14_21-48-28.json
+
+[Provider duration]
+  CPUExecutionProvider                     count= 30848 dur=   665.727 ms
+
+[Memcpy events]
+  count: 0
+
+[CPU provider nodes]
+  count: 30848

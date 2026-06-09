@@ -1,0 +1,76 @@
+================================================================================
+[CONFIG]
+================================================================================
+model: quantization/results/last_token_output_scaling/distilgpt2_forward_fp16_last_logits.onnx
+provider: trt
+batch: 4
+seq_len: 64
+warmup: 3
+iters: 10
+fixed_profile: True
+cuda_graph: False
+trt_cache: /home/mxtia/.cache/ort_trt_cache_b4_s64_fixedprofile
+available providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+
+================================================================================
+[CREATE SESSION]
+================================================================================
+providers request: [('TensorrtExecutionProvider', {'device_id': 0, 'trt_fp16_enable': 'True', 'trt_engine_cache_enable': 'True', 'trt_engine_cache_path': '/home/mxtia/.cache/ort_trt_cache_b4_s64_fixedprofile', 'trt_min_subgraph_size': '1', 'trt_builder_optimization_level': '3', 'trt_profile_min_shapes': 'input_ids:4x64,attention_mask:4x64', 'trt_profile_opt_shapes': 'input_ids:4x64,attention_mask:4x64', 'trt_profile_max_shapes': 'input_ids:4x64,attention_mask:4x64'}), ('CUDAExecutionProvider', {'device_id': 0, 'cudnn_conv_algo_search': 'EXHAUSTIVE', 'cudnn_conv_use_max_workspace': '1', 'do_copy_in_default_stream': '1'}), 'CPUExecutionProvider']
+session providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+provider options: {'CPUExecutionProvider': {}, 'CUDAExecutionProvider': {'sdpa_kernel': '0', 'use_tf32': '1', 'fuse_conv_bias': '0', 'prefer_nhwc': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_enable': '0', 'use_ep_level_unified_stream': '0', 'device_id': '0', 'has_user_compute_stream': '0', 'gpu_external_empty_cache': '0', 'cudnn_conv_algo_search': 'EXHAUSTIVE', 'cudnn_conv1d_pad_to_nc1d': '0', 'gpu_mem_limit': '18446744073709551615', 'gpu_external_alloc': '0', 'gpu_external_free': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'do_copy_in_default_stream': '1', 'enable_cuda_graph': '0', 'user_compute_stream': '0', 'cudnn_conv_use_max_workspace': '1'}, 'TensorrtExecutionProvider': {'trt_load_user_initializer': '0', 'trt_op_types_to_exclude': '', 'trt_external_data_bytestream': '0', 'trt_preview_features': '', 'trt_engine_hw_compatible': '0', 'trt_ep_context_file_path': '', 'trt_dump_ep_context_model': '0', 'trt_cuda_graph_enable': '0', 'trt_profile_opt_shapes': 'input_ids:4x64,attention_mask:4x64', 'trt_onnx_bytestream_size': '0', 'trt_profile_min_shapes': 'input_ids:4x64,attention_mask:4x64', 'trt_onnx_bytestream': '0', 'trt_extra_plugin_lib_paths': '', 'trt_builder_optimization_level': '3', 'trt_sparsity_enable': '0', 'trt_dla_core': '0', 'trt_engine_cache_path': '/home/mxtia/.cache/ort_trt_cache_b4_s64_fixedprofile', 'trt_int8_calibration_table_name': '', 'trt_tactic_sources': '', 'trt_bf16_enable': '0', 'trt_weight_stripped_engine_enable': '0', 'trt_fp16_enable': '1', 'trt_max_workspace_size': '0', 'trt_int8_enable': '0', 'trt_min_subgraph_size': '1', 'trt_external_data_bytestream_size': '0', 'trt_engine_decryption_lib_path': '', 'trt_int8_use_native_calibration_table': '0', 'trt_profile_max_shapes': 'input_ids:4x64,attention_mask:4x64', 'trt_timing_cache_enable': '0', 'user_compute_stream': '0', 'trt_onnx_model_folder_path': '', 'trt_max_partition_iterations': '1000', 'trt_auxiliary_streams': '-1', 'device_id': '0', 'trt_build_heuristics_enable': '0', 'has_user_compute_stream': '0', 'trt_dump_subgraphs': '0', 'trt_dla_enable': '0', 'trt_engine_cache_prefix': '', 'trt_engine_cache_enable': '1', 'trt_engine_decryption_enable': '0', 'trt_force_timing_cache': '0', 'trt_layer_norm_fp32_fallback': '0', 'trt_force_sequential_engine_build': '0', 'trt_context_memory_sharing_enable': '0', 'trt_timing_cache_path': '', 'trt_ep_context_embed_mode': '0', 'trt_detailed_build_log': '0'}}
+session_creation_sec: 3.809426
+
+================================================================================
+[FIRST RUN]
+================================================================================
+first_inference_ms: 6.100778
+outputs: [((4, 50257), dtype('float16'))]
+
+================================================================================
+[WARMUP]
+================================================================================
+warmup avg=3.134176 ms p50=3.113748 p95=3.201935 min=3.077047 max=3.211734
+
+================================================================================
+[BENCHMARK]
+================================================================================
+benchmark avg=3.129608 ms p50=3.128652 p90=3.160052 p95=3.189700 p99=3.213418 min=3.079055 max=3.219348 std=0.038474
+
+================================================================================
+[PROFILE SAVED]
+================================================================================
+onnxruntime_profile__2026-05-12_11-43-08.json
+
+================================================================================
+[ORT PROFILE SUMMARY]
+================================================================================
+profile: onnxruntime_profile__2026-05-12_11-43-08.json
+
+[Event categories]
+Session: 30
+Node: 14
+
+[By provider]
+TensorrtExecutionProvider      count=    14 dur_ms=    42.870 pct=100.00%
+
+[Top op types]
+TRTKernel_graph_main_graph_9776383227728858780_0 count=    14 dur_ms=    42.870 pct=100.00%
+
+[Top node names]
+TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_ker count=    14 dur_ms=    42.870 pct=100.00%
+
+[Slowest individual node events]
+dur_ms=    4.316 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    3.008 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    2.994 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    2.978 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    2.978 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    2.967 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    2.964 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    2.962 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    2.957 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    2.953 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    2.952 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    2.951 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    2.949 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time
+dur_ms=    2.941 provider=TensorrtExecutionProvider    op=TRTKernel_graph_main_graph_9776383227728858780_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_9776383227728858780_0_0_kernel_time

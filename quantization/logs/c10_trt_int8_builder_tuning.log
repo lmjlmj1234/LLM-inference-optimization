@@ -1,0 +1,395 @@
+[0;93m2026-05-13 11:27:05.453762929 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 11:27:05.453809118 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 11:27:05.453847879 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.0/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:05.453917116 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.1/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:05.453983627 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.2/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:05.454040678 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.3/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:05.454100626 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.4/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:05.454187227 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.5/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:05.808890081 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 11:27:05.808924008 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 11:27:05.808959073 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.0/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:05.809027040 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.1/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:05.809081787 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.2/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:05.809137926 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.3/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:05.809185402 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.4/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:05.809236083 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:05 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.5/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:05.834669820 [W:onnxruntime:Default, tensorrt_execution_provider.cc:230 loadTimingCacheFile] [TensorRT EP] Could not read timing cache from: ./trt_engine_cache_tuning_int8_trt_level0_ws512m/TensorrtExecutionProvider_cache_sm86.timing. A new timing cache will be generated and written.[m
+[0;93m2026-05-13 11:27:14.502120393 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 11:27:14.502166746 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 11:27:14.502213250 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.0/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:14.502287195 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.1/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:14.502343375 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.2/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:14.502397573 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.3/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:14.502450463 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.4/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:14.502506281 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.5/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:14.694423054 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 11:27:14.694460138 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 11:27:14.694501789 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.0/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:14.694568093 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.1/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:14.695419402 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.2/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:14.695822593 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.3/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:14.695882863 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.4/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:14.695946833 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:14 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.5/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:14.723782633 [W:onnxruntime:Default, tensorrt_execution_provider.cc:230 loadTimingCacheFile] [TensorRT EP] Could not read timing cache from: ./trt_engine_cache_tuning_int8_trt_level1_ws512m/TensorrtExecutionProvider_cache_sm86.timing. A new timing cache will be generated and written.[m
+[0;93m2026-05-13 11:27:24.225094695 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 11:27:24.225135014 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 11:27:24.225183049 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.0/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:24.225345668 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.1/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:24.225415388 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.2/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:24.225553852 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.3/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:24.225615156 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.4/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:24.225794635 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.5/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:24.486261237 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 11:27:24.486298503 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 11:27:24.486342254 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.0/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:24.486410808 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.1/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:24.486585859 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.2/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:24.486738991 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.3/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:24.486913941 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.4/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:24.487107601 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:24 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.5/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:24.514580791 [W:onnxruntime:Default, tensorrt_execution_provider.cc:230 loadTimingCacheFile] [TensorRT EP] Could not read timing cache from: ./trt_engine_cache_tuning_int8_trt_level1_ws1g/TensorrtExecutionProvider_cache_sm86.timing. A new timing cache will be generated and written.[m
+[0;93m2026-05-13 11:27:31.937739000 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:31 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 11:27:31.937802388 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:31 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 11:27:31.937874988 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:31 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.0/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:31.937961223 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:31 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.1/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:31.938039709 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:31 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.2/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:31.938101460 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:31 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.3/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:31.938167900 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:31 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.4/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:31.938231646 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:31 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.5/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:32.243955441 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:32 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 11:27:32.243991651 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:32 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 11:27:32.244033688 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:32 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.0/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:32.244101165 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:32 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.1/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:32.244169426 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:32 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.2/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:32.244226392 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:32 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.3/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:32.244291865 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:32 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.4/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:32.244351076 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:32 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.5/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:32.270667321 [W:onnxruntime:Default, tensorrt_execution_provider.cc:230 loadTimingCacheFile] [TensorRT EP] Could not read timing cache from: ./trt_engine_cache_tuning_int8_trt_level2_ws1g/TensorrtExecutionProvider_cache_sm86.timing. A new timing cache will be generated and written.[m
+[0;93m2026-05-13 11:27:40.511226020 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 11:27:40.511266182 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 11:27:40.511327756 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.0/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:40.511406873 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.1/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:40.511473879 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.2/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:40.511537729 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.3/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:40.511592199 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.4/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:40.511654797 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.5/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:40.931701910 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] ModelImporter.cpp:739: Make sure input input_ids has Int64 binding.[m
+[0;93m2026-05-13 11:27:40.931758702 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] ModelImporter.cpp:739: Make sure input attention_mask has Int64 binding.[m
+[0;93m2026-05-13 11:27:40.931810160 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.0/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:40.931893565 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.1/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:40.932211749 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.2/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:40.932454115 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.3/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:40.932814562 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.4/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:40.932914837 [W:onnxruntime:Default, tensorrt_execution_provider.h:92 log] [2026-05-13 03:27:40 WARNING] WeightsContext.cpp:468: Empty initializer /model/transformer/h.5/attn/Constant_18_output_0 was provided with non-empty data. Overriding data to nullptr[m
+[0;93m2026-05-13 11:27:40.967375515 [W:onnxruntime:Default, tensorrt_execution_provider.cc:230 loadTimingCacheFile] [TensorRT EP] Could not read timing cache from: ./trt_engine_cache_tuning_int8_trt_level3_ws2g/TensorrtExecutionProvider_cache_sm86.timing. A new timing cache will be generated and written.[m
+ONNX Runtime version: 1.23.2
+Available providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+INT8_MODEL: ./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx
+WARMUP: 10
+ITERS: 100
+SEED: 20260513
+INPUT:
+  input_ids shape: (4, 64) dtype=int64 range=[0,50257)
+  attention_mask shape: (4, 64) dtype=int64 all ones
+====================================================================================================
+CONFIG: int8_trt_level0_ws512m
+builder_level: 0
+workspace: 536870912 (512 MB)
+cache_dir: ./trt_engine_cache_tuning_int8_trt_level0_ws512m
+active providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+input: input_ids [4, 64] tensor(int64)
+input: attention_mask [4, 64] tensor(int64)
+output: logits [4, 64, 50257] tensor(float)
+RESULT OK:
+{
+  "name": "int8_trt_level0_ws512m",
+  "status": "OK",
+  "model": "./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx",
+  "builder_level": "0",
+  "workspace_bytes": 536870912,
+  "workspace_mb": 512.0,
+  "cache_dir": "./trt_engine_cache_tuning_int8_trt_level0_ws512m",
+  "cache_size_bytes": 239900501,
+  "active_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "session_create_ms": 9608.212338000158,
+  "warmup": 10,
+  "iters": 100,
+  "seed": 20260513,
+  "batch": 4,
+  "seq": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "output_shape": [
+    4,
+    64,
+    50257
+  ],
+  "output_dtype": "float32",
+  "output_sample_first8": [
+    -38.56740188598633,
+    -36.229984283447266,
+    -38.56740188598633,
+    -38.56740188598633,
+    -38.56740188598633,
+    -39.73611068725586,
+    -37.3986930847168,
+    -36.229984283447266
+  ],
+  "latency_ms_avg": 6.977076939956532,
+  "latency_ms_min": 5.966065999928105,
+  "latency_ms_max": 19.534449999810022,
+  "latency_ms_p50": 6.789112000205932,
+  "latency_ms_p90": 7.598622900513874,
+  "latency_ms_p95": 7.9386136995253755,
+  "latency_ms_p99": 9.750344350759455,
+  "throughput_samples_per_s": 573.30598966061,
+  "throughput_tokens_per_s": 36691.58333827904
+}
+====================================================================================================
+CONFIG: int8_trt_level1_ws512m
+builder_level: 1
+workspace: 536870912 (512 MB)
+cache_dir: ./trt_engine_cache_tuning_int8_trt_level1_ws512m
+active providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+input: input_ids [4, 64] tensor(int64)
+input: attention_mask [4, 64] tensor(int64)
+output: logits [4, 64, 50257] tensor(float)
+RESULT OK:
+{
+  "name": "int8_trt_level1_ws512m",
+  "status": "OK",
+  "model": "./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx",
+  "builder_level": "1",
+  "workspace_bytes": 536870912,
+  "workspace_mb": 512.0,
+  "cache_dir": "./trt_engine_cache_tuning_int8_trt_level1_ws512m",
+  "cache_size_bytes": 161007765,
+  "active_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "session_create_ms": 6683.639605999815,
+  "warmup": 10,
+  "iters": 100,
+  "seed": 20260513,
+  "batch": 4,
+  "seq": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "output_shape": [
+    4,
+    64,
+    50257
+  ],
+  "output_dtype": "float32",
+  "output_sample_first8": [
+    -38.5625,
+    -36.25,
+    -38.5625,
+    -38.5625,
+    -39.75,
+    -39.75,
+    -37.40625,
+    -37.40625
+  ],
+  "latency_ms_avg": 6.75058621000062,
+  "latency_ms_min": 5.8973610002794885,
+  "latency_ms_max": 8.694623000337742,
+  "latency_ms_p50": 6.699535000279866,
+  "latency_ms_p90": 7.517072900100174,
+  "latency_ms_p95": 7.8791801498937275,
+  "latency_ms_p99": 8.145044300272279,
+  "throughput_samples_per_s": 592.5411328092101,
+  "throughput_tokens_per_s": 37922.63249978945
+}
+====================================================================================================
+CONFIG: int8_trt_level1_ws1g
+builder_level: 1
+workspace: 1073741824 (1024 MB)
+cache_dir: ./trt_engine_cache_tuning_int8_trt_level1_ws1g
+active providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+input: input_ids [4, 64] tensor(int64)
+input: attention_mask [4, 64] tensor(int64)
+output: logits [4, 64, 50257] tensor(float)
+RESULT OK:
+{
+  "name": "int8_trt_level1_ws1g",
+  "status": "OK",
+  "model": "./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx",
+  "builder_level": "1",
+  "workspace_bytes": 1073741824,
+  "workspace_mb": 1024.0,
+  "cache_dir": "./trt_engine_cache_tuning_int8_trt_level1_ws1g",
+  "cache_size_bytes": 239857034,
+  "active_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "session_create_ms": 6687.26117299957,
+  "warmup": 10,
+  "iters": 100,
+  "seed": 20260513,
+  "batch": 4,
+  "seq": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "output_shape": [
+    4,
+    64,
+    50257
+  ],
+  "output_dtype": "float32",
+  "output_sample_first8": [
+    -38.56740188598633,
+    -36.229984283447266,
+    -38.56740188598633,
+    -38.56740188598633,
+    -38.56740188598633,
+    -39.73611068725586,
+    -37.3986930847168,
+    -36.229984283447266
+  ],
+  "latency_ms_avg": 6.678359699953944,
+  "latency_ms_min": 5.508286000804219,
+  "latency_ms_max": 9.696881999843754,
+  "latency_ms_p50": 6.307858499894792,
+  "latency_ms_p90": 8.36293869988367,
+  "latency_ms_p95": 8.931497249750464,
+  "latency_ms_p99": 9.684534719863223,
+  "throughput_samples_per_s": 598.949469587208,
+  "throughput_tokens_per_s": 38332.76605358131
+}
+====================================================================================================
+CONFIG: int8_trt_level2_ws1g
+builder_level: 2
+workspace: 1073741824 (1024 MB)
+cache_dir: ./trt_engine_cache_tuning_int8_trt_level2_ws1g
+active providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+input: input_ids [4, 64] tensor(int64)
+input: attention_mask [4, 64] tensor(int64)
+output: logits [4, 64, 50257] tensor(float)
+RESULT OK:
+{
+  "name": "int8_trt_level2_ws1g",
+  "status": "OK",
+  "model": "./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx",
+  "builder_level": "2",
+  "workspace_bytes": 1073741824,
+  "workspace_mb": 1024.0,
+  "cache_dir": "./trt_engine_cache_tuning_int8_trt_level2_ws1g",
+  "cache_size_bytes": 239942327,
+  "active_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "session_create_ms": 7702.9019900001,
+  "warmup": 10,
+  "iters": 100,
+  "seed": 20260513,
+  "batch": 4,
+  "seq": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "output_shape": [
+    4,
+    64,
+    50257
+  ],
+  "output_dtype": "float32",
+  "output_sample_first8": [
+    -38.56740188598633,
+    -36.229984283447266,
+    -38.56740188598633,
+    -38.56740188598633,
+    -38.56740188598633,
+    -39.73611068725586,
+    -37.3986930847168,
+    -36.229984283447266
+  ],
+  "latency_ms_avg": 6.916599929982112,
+  "latency_ms_min": 5.5035099994711345,
+  "latency_ms_max": 14.3065120000756,
+  "latency_ms_p50": 6.293609000294964,
+  "latency_ms_p90": 8.788090799953352,
+  "latency_ms_p95": 9.715719049972904,
+  "latency_ms_p99": 11.055661869604608,
+  "throughput_samples_per_s": 578.3188330238359,
+  "throughput_tokens_per_s": 37012.405313525494
+}
+====================================================================================================
+CONFIG: int8_trt_level3_ws2g
+builder_level: 3
+workspace: 2147483648 (2048 MB)
+cache_dir: ./trt_engine_cache_tuning_int8_trt_level3_ws2g
+active providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+input: input_ids [4, 64] tensor(int64)
+input: attention_mask [4, 64] tensor(int64)
+output: logits [4, 64, 50257] tensor(float)
+RESULT OK:
+{
+  "name": "int8_trt_level3_ws2g",
+  "status": "OK",
+  "model": "./quantization/results/distilgpt2_forward_int8_qdq_trt_patch_bias.onnx",
+  "builder_level": "3",
+  "workspace_bytes": 2147483648,
+  "workspace_mb": 2048.0,
+  "cache_dir": "./trt_engine_cache_tuning_int8_trt_level3_ws2g",
+  "cache_size_bytes": 239947770,
+  "active_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "session_create_ms": 8336.111437,
+  "warmup": 10,
+  "iters": 100,
+  "seed": 20260513,
+  "batch": 4,
+  "seq": 64,
+  "vocab_size": 50257,
+  "input_ids_range": "[0, 50257)",
+  "output_shape": [
+    4,
+    64,
+    50257
+  ],
+  "output_dtype": "float32",
+  "output_sample_first8": [
+    -38.56740188598633,
+    -36.229984283447266,
+    -38.56740188598633,
+    -38.56740188598633,
+    -38.56740188598633,
+    -39.73611068725586,
+    -37.3986930847168,
+    -36.229984283447266
+  ],
+  "latency_ms_avg": 6.700345099961851,
+  "latency_ms_min": 5.478175999996893,
+  "latency_ms_max": 9.318894999523764,
+  "latency_ms_p50": 6.579700499514729,
+  "latency_ms_p90": 7.924048999939259,
+  "latency_ms_p95": 8.147116300460766,
+  "latency_ms_p99": 8.479440340051957,
+  "throughput_samples_per_s": 596.9841762363516,
+  "throughput_tokens_per_s": 38206.9872791265
+}
+====================================================================================================
+Saved:
+  c10_trt_int8_builder_tuning_results.json
+  c10_trt_int8_builder_tuning_results.csv
+====================================================================================================
+SUMMARY
+int8_trt_level1_ws1g           level=1 ws=1024MB avg=6.678 ms p50=6.308 ms p95=8.931 ms tok/s=38332.8 create=6687.3 ms
+int8_trt_level3_ws2g           level=3 ws=2048MB avg=6.700 ms p50=6.580 ms p95=8.147 ms tok/s=38207.0 create=8336.1 ms
+int8_trt_level1_ws512m         level=1 ws=512MB avg=6.751 ms p50=6.700 ms p95=7.879 ms tok/s=37922.6 create=6683.6 ms
+int8_trt_level2_ws1g           level=2 ws=1024MB avg=6.917 ms p50=6.294 ms p95=9.716 ms tok/s=37012.4 create=7702.9 ms
+int8_trt_level0_ws512m         level=0 ws=512MB avg=6.977 ms p50=6.789 ms p95=7.939 ms tok/s=36691.6 create=9608.2 ms

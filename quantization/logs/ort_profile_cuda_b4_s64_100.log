@@ -1,0 +1,144 @@
+================================================================================
+[CONFIG]
+================================================================================
+model: quantization/results/last_token_output_scaling/distilgpt2_forward_fp16_last_logits.onnx
+provider: cuda
+batch: 4
+seq_len: 64
+warmup: 20
+iters: 100
+fixed_profile: False
+cuda_graph: False
+trt_cache: ./ort_trt_profile_cache
+available providers: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+
+================================================================================
+[CREATE SESSION]
+================================================================================
+providers request: [('CUDAExecutionProvider', {'device_id': 0, 'cudnn_conv_algo_search': 'EXHAUSTIVE', 'cudnn_conv_use_max_workspace': '1', 'do_copy_in_default_stream': '1'}), 'CPUExecutionProvider']
+session providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+provider options: {'CPUExecutionProvider': {}, 'CUDAExecutionProvider': {'sdpa_kernel': '0', 'use_tf32': '1', 'fuse_conv_bias': '0', 'prefer_nhwc': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_enable': '0', 'use_ep_level_unified_stream': '0', 'device_id': '0', 'has_user_compute_stream': '0', 'gpu_external_empty_cache': '0', 'cudnn_conv_algo_search': 'EXHAUSTIVE', 'cudnn_conv1d_pad_to_nc1d': '0', 'gpu_mem_limit': '18446744073709551615', 'gpu_external_alloc': '0', 'gpu_external_free': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'do_copy_in_default_stream': '1', 'enable_cuda_graph': '0', 'user_compute_stream': '0', 'cudnn_conv_use_max_workspace': '1'}}
+session_creation_sec: 1.446655
+
+================================================================================
+[FIRST RUN]
+================================================================================
+first_inference_ms: 177.138533
+outputs: [((4, 50257), dtype('float16'))]
+
+================================================================================
+[WARMUP]
+================================================================================
+warmup avg=5.221870 ms p50=5.218867 p95=5.761653 min=4.876372 max=5.843307
+
+================================================================================
+[BENCHMARK]
+================================================================================
+benchmark avg=5.254742 ms p50=5.164466 p90=5.885190 p95=5.990305 p99=7.416361 min=4.093470 max=10.017372 std=0.696094
+
+================================================================================
+[PROFILE SAVED]
+================================================================================
+onnxruntime_profile__2026-05-12_11-47-16.json
+
+================================================================================
+[ORT PROFILE SUMMARY]
+================================================================================
+profile: onnxruntime_profile__2026-05-12_11-47-16.json
+
+[Event categories]
+Node: 69454
+Session: 244
+
+[By provider]
+CUDAExecutionProvider          count= 32791 dur_ms=   423.635 pct= 81.21%
+CPUExecutionProvider           count= 36663 dur_ms=    98.010 pct= 18.79%
+
+[Top op types]
+Gemm                           count=  2904 dur_ms=   166.895 pct= 31.99%
+Add                            count=  2299 dur_ms=    42.945 pct=  8.23%
+Slice                          count=  6655 dur_ms=    33.080 pct=  6.34%
+MatMul                         count=  1573 dur_ms=    30.736 pct=  5.89%
+Reshape                        count=  9075 dur_ms=    30.593 pct=  5.86%
+Transpose                      count=  2904 dur_ms=    27.033 pct=  5.18%
+Unsqueeze                      count= 10890 dur_ms=    25.870 pct=  4.96%
+Gather                         count=  7139 dur_ms=    21.871 pct=  4.19%
+Where                          count=   726 dur_ms=    19.596 pct=  3.76%
+Concat                         count=  6050 dur_ms=    17.607 pct=  3.38%
+LayerNormalization             count=  1573 dur_ms=    16.110 pct=  3.09%
+Shape                          count=  5445 dur_ms=    14.376 pct=  2.76%
+Cast                           count=  1573 dur_ms=    12.001 pct=  2.30%
+Squeeze                        count=  5203 dur_ms=    11.911 pct=  2.28%
+Softmax                        count=   726 dur_ms=    10.882 pct=  2.09%
+Split                          count=   726 dur_ms=     8.313 pct=  1.59%
+MemcpyFromHost                 count=   726 dur_ms=     7.407 pct=  1.42%
+Div                            count=   726 dur_ms=     7.151 pct=  1.37%
+FastGelu                       count=   726 dur_ms=     6.614 pct=  1.27%
+Sub                            count=   847 dur_ms=     4.864 pct=  0.93%
+Pow                            count=   726 dur_ms=     2.238 pct=  0.43%
+Range                          count=   121 dur_ms=     2.084 pct=  0.40%
+Mul                            count=   121 dur_ms=     1.468 pct=  0.28%
+
+[Top node names]
+/transformer/h.0/attn/c_attn/Gemm_kernel_time                                    count=   121 dur_ms=   107.689 pct= 20.64%
+/transformer/Add_kernel_time                                                     count=   121 dur_ms=    23.740 pct=  4.55%
+/transformer/h.0/attn/Where_kernel_time                                          count=   121 dur_ms=    13.800 pct=  2.65%
+/transformer/Cast_1_kernel_time                                                  count=   121 dur_ms=     8.121 pct=  1.56%
+/lm_head/MatMul_kernel_time                                                      count=   121 dur_ms=     7.195 pct=  1.38%
+/transformer/h.0/attn/Softmax_kernel_time                                        count=   121 dur_ms=     5.929 pct=  1.14%
+/transformer/h.0/attn/MatMul_kernel_time                                         count=   121 dur_ms=     4.055 pct=  0.78%
+/transformer/h.0/attn/c_proj/Gemm_kernel_time                                    count=   121 dur_ms=     3.665 pct=  0.70%
+/transformer/h.4/attn/c_attn/Gemm_kernel_time                                    count=   121 dur_ms=     3.249 pct=  0.62%
+/transformer/h.1/attn/c_attn/Gemm_kernel_time                                    count=   121 dur_ms=     3.227 pct=  0.62%
+/transformer/h.2/attn/c_attn/Gemm_kernel_time                                    count=   121 dur_ms=     3.192 pct=  0.61%
+/transformer/h.5/attn/c_attn/Gemm_kernel_time                                    count=   121 dur_ms=     3.168 pct=  0.61%
+/transformer/h.0/ln_1/LayerNormalization_kernel_time                             count=   121 dur_ms=     3.166 pct=  0.61%
+/transformer/h.0/attn/Slice_3_kernel_time                                        count=   121 dur_ms=     3.102 pct=  0.59%
+/transformer/h.3/attn/c_attn/Gemm_kernel_time                                    count=   121 dur_ms=     3.010 pct=  0.58%
+/transformer/h.0/attn/Transpose_kernel_time                                      count=   121 dur_ms=     2.967 pct=  0.57%
+/transformer/h.2/attn/c_proj/Gemm_kernel_time                                    count=   121 dur_ms=     2.673 pct=  0.51%
+/transformer/h.4/attn/c_proj/Gemm_kernel_time                                    count=   121 dur_ms=     2.572 pct=  0.49%
+/transformer/h.3/attn/c_proj/Gemm_kernel_time                                    count=   121 dur_ms=     2.518 pct=  0.48%
+/transformer/h.0/mlp/c_fc/Gemm_kernel_time                                       count=   121 dur_ms=     2.475 pct=  0.47%
+/transformer/h.1/attn/c_proj/Gemm_kernel_time                                    count=   121 dur_ms=     2.462 pct=  0.47%
+/transformer/h.0/attn/Split_kernel_time                                          count=   121 dur_ms=     2.437 pct=  0.47%
+/transformer/h.5/attn/c_proj/Gemm_kernel_time                                    count=   121 dur_ms=     2.419 pct=  0.46%
+/transformer/h.1/mlp/c_proj/Gemm_kernel_time                                     count=   121 dur_ms=     2.377 pct=  0.46%
+/transformer/h.0/mlp/c_proj/Gemm_kernel_time                                     count=   121 dur_ms=     2.280 pct=  0.44%
+/transformer/h.1/mlp/c_fc/Gemm_kernel_time                                       count=   121 dur_ms=     2.269 pct=  0.43%
+/transformer/h.4/mlp/c_fc/Gemm_kernel_time                                       count=   121 dur_ms=     2.258 pct=  0.43%
+/transformer/h.3/mlp/c_fc/Gemm_kernel_time                                       count=   121 dur_ms=     2.253 pct=  0.43%
+/transformer/h.2/mlp/c_fc/Gemm_kernel_time                                       count=   121 dur_ms=     2.229 pct=  0.43%
+/transformer/h.5/mlp/c_fc/Gemm_kernel_time                                       count=   121 dur_ms=     2.227 pct=  0.43%
+
+[Slowest individual node events]
+dur_ms=  103.552 provider=CUDAExecutionProvider        op=Gemm                 name=/transformer/h.0/attn/c_attn/Gemm_kernel_time
+dur_ms=   22.555 provider=CUDAExecutionProvider        op=Add                  name=/transformer/Add_kernel_time
+dur_ms=   12.448 provider=CUDAExecutionProvider        op=Where                name=/transformer/h.0/attn/Where_kernel_time
+dur_ms=    6.974 provider=CUDAExecutionProvider        op=Cast                 name=/transformer/Cast_1_kernel_time
+dur_ms=    5.415 provider=CUDAExecutionProvider        op=MatMul               name=/lm_head/MatMul_kernel_time
+dur_ms=    4.832 provider=CUDAExecutionProvider        op=Softmax              name=/transformer/h.0/attn/Softmax_kernel_time
+dur_ms=    2.013 provider=CUDAExecutionProvider        op=LayerNormalization   name=/transformer/h.0/ln_1/LayerNormalization_kernel_time
+dur_ms=    1.902 provider=CUDAExecutionProvider        op=Transpose            name=/transformer/h.0/attn/Transpose_kernel_time
+dur_ms=    1.775 provider=CUDAExecutionProvider        op=Slice                name=/transformer/h.0/attn/Slice_3_kernel_time
+dur_ms=    1.686 provider=CUDAExecutionProvider        op=MatMul               name=/transformer/h.0/attn/MatMul_kernel_time
+dur_ms=    1.252 provider=CUDAExecutionProvider        op=Split                name=/transformer/h.0/attn/Split_kernel_time
+dur_ms=    1.019 provider=CUDAExecutionProvider        op=Gemm                 name=/transformer/h.0/attn/c_proj/Gemm_kernel_time
+dur_ms=    1.011 provider=CPUExecutionProvider         op=Sub                  name=/transformer/h.0/attn/Sub_kernel_time
+dur_ms=    0.606 provider=CUDAExecutionProvider        op=Range                name=/transformer/Range_kernel_time
+dur_ms=    0.458 provider=CUDAExecutionProvider        op=Sub                  name=/transformer/Sub_kernel_time
+dur_ms=    0.453 provider=CUDAExecutionProvider        op=Gather               name=/transformer/wpe/Gather_kernel_time
+dur_ms=    0.424 provider=CUDAExecutionProvider        op=FastGelu             name=GPT2Gelu_kernel_time
+dur_ms=    0.413 provider=CUDAExecutionProvider        op=Div                  name=/transformer/h.0/attn/Div_kernel_time
+dur_ms=    0.301 provider=CUDAExecutionProvider        op=Mul                  name=/transformer/Mul_kernel_time
+dur_ms=    0.240 provider=CPUExecutionProvider         op=Cast                 name=/transformer/h.0/attn/Cast_1_kernel_time
+dur_ms=    0.218 provider=CUDAExecutionProvider        op=Reshape              name=/transformer/Reshape_kernel_time
+dur_ms=    0.207 provider=CUDAExecutionProvider        op=Gemm                 name=/transformer/h.0/attn/c_attn/Gemm_kernel_time
+dur_ms=    0.138 provider=CUDAExecutionProvider        op=Reshape              name=/transformer/h.5/attn/Reshape_1_kernel_time
+dur_ms=    0.117 provider=CUDAExecutionProvider        op=Reshape              name=/transformer/h.5/attn/c_attn/Reshape_1_kernel_time
+dur_ms=    0.115 provider=CUDAExecutionProvider        op=LayerNormalization   name=/transformer/h.0/ln_1/LayerNormalization_kernel_time
+dur_ms=    0.113 provider=CUDAExecutionProvider        op=Reshape              name=/transformer/h.0/mlp/c_fc/Reshape_1_kernel_time
+dur_ms=    0.112 provider=CUDAExecutionProvider        op=Gemm                 name=/transformer/h.2/attn/c_proj/Gemm_kernel_time
+dur_ms=    0.100 provider=CUDAExecutionProvider        op=Gemm                 name=/transformer/h.0/attn/c_attn/Gemm_kernel_time
+dur_ms=    0.097 provider=CUDAExecutionProvider        op=Gemm                 name=/transformer/h.2/attn/c_attn/Gemm_kernel_time
+dur_ms=    0.093 provider=CUDAExecutionProvider        op=Gemm                 name=/transformer/h.5/attn/c_attn/Gemm_kernel_time

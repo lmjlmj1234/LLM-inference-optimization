@@ -1,0 +1,39 @@
+{
+  "framework": "onnxruntime",
+  "model_path": "./hf_models/distilgpt2",
+  "onnx_path": "./quantization/results/last_token_output_scaling/distilgpt2_forward_fp16_full_logits.onnx",
+  "precision_for_torch_reference": "fp16",
+  "prompt": "Hello, I am testing ONNX Runtime inference.",
+  "batch_size": 1,
+  "seq_len": 256,
+  "vocab_size": 50257,
+  "output_mode": "full_logits",
+  "warmup_runs": 50,
+  "test_runs": 500,
+  "torch_version": "2.10.0+cu128",
+  "onnxruntime_version": "1.23.2",
+  "cuda_available": true,
+  "status": "ok",
+  "available_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "requested_provider": "cuda",
+  "session_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "graph_opt_level": "extended",
+  "use_io_binding": true,
+  "include_input_copy_in_latency": false,
+  "include_output_copy_in_latency": false,
+  "avg_latency_sec": 0.0033540965820648126,
+  "min_latency_sec": 0.0031607950004399754,
+  "max_latency_sec": 0.005259352998109534,
+  "avg_latency_ms": 3.3540965820648125,
+  "min_latency_ms": 3.1607950004399754,
+  "max_latency_ms": 5.259352998109534,
+  "throughput_samples_per_sec": 298.1428755949511,
+  "comparison": null
+}

@@ -1,0 +1,2 @@
+run_id,dtype,batch_size,seq_len,max_new_tokens,hidden_size,num_layers,num_heads,vocab_size,prefill_latency_s,decode_latency_s,tokens_per_s,tpot_s_per_token,peak_mem_allocated_mb,peak_mem_reserved_mb,output_shape
+20260424_085850_fp16_bs1_seq128_nt8_h256_L2_H4_fp16_nt8,fp16,1,128,8,256,2,4,32000,0.002206096799994839,0.011603819199996224,689.4281841277399,0.001450477399999528,60.87861328125,78.0,"[1, 136]"

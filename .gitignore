@@ -1,0 +1,33 @@
+# === Archive (large generated files) ===
+archive/
+
+# === Model weights and ONNX exports ===
+*.onnx
+*.bin
+*.pt
+*.pth
+hf_models/
+local_distilgpt2/
+
+# === TensorRT engine cache ===
+*.engine
+*.profile
+*.timing
+
+# === Python cache ===
+__pycache__/
+*.pyc
+
+# === Compiled binaries ===
+cuda_kernels/vector_add
+cuda_kernels/matmul_compare
+
+# === OS files ===
+.DS_Store
+Thumbs.db
+
+# === IDE ===
+.idea/
+.vscode/
+*.swp
+*.swo

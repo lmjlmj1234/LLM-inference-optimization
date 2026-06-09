@@ -1,0 +1,36 @@
+{
+  "framework": "onnxruntime",
+  "model_path": "./hf_models/distilgpt2",
+  "onnx_path": "./quantization/results/distilgpt2_forward_fp16.onnx",
+  "precision_for_torch_reference": "fp16",
+  "prompt": "Hello, I am testing ONNX Runtime CUDA FP16 IO Binding sequence length scaling.",
+  "batch_size": 1,
+  "seq_len": 128,
+  "warmup_runs": 50,
+  "test_runs": 500,
+  "torch_version": "2.10.0+cu128",
+  "onnxruntime_version": "1.23.2",
+  "cuda_available": true,
+  "status": "ok",
+  "available_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "requested_provider": "cuda",
+  "session_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "graph_opt_level": "extended",
+  "use_io_binding": true,
+  "include_output_copy_in_latency": true,
+  "avg_latency_sec": 0.004109467842019513,
+  "min_latency_sec": 0.0032497849970241077,
+  "max_latency_sec": 0.012430137001501862,
+  "avg_latency_ms": 4.109467842019512,
+  "min_latency_ms": 3.2497849970241077,
+  "max_latency_ms": 12.430137001501862,
+  "throughput_samples_per_sec": 243.3405098769603,
+  "comparison": null
+}

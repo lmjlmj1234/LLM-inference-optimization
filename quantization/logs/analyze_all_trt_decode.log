@@ -1,0 +1,461 @@
+========================================================================================================================
+ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY_baseline_cpu_decode_2026-05-19_15-54-45.json
+
+[Provider duration]
+  CPUExecutionProvider                     count= 30848 dur=   603.788 ms
+
+[Op count top20]
+  Unsqueeze                      5568
+  Reshape                        4736
+  Concat                         4288
+  Gather                         4032
+  Shape                          2048
+  Slice                          1664
+  Squeeze                        1600
+  Gemm                           1536
+  Transpose                      1536
+  Add                            896
+  LayerNormalization             832
+  MatMul                         448
+  Split                          384
+  FusedMatMul                    384
+  Softmax                        384
+  FastGelu                       384
+  Cast                           64
+  Mul                            64
+
+[Memcpy events]
+  count: 0
+
+[CPU provider nodes]
+  count: 30848
+  dur=     4.943 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     4.529 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     4.385 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.597 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.499 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.399 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.346 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.331 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.315 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.274 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.260 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.249 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.245 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.226 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.219 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.212 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.210 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.208 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.181 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.170 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.162 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.161 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.160 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.159 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.157 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.140 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.140 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.137 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.136 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.133 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+
+[Top all nodes]
+  dur=     4.943 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     4.529 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     4.385 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.597 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.499 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.399 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.346 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.331 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.315 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.274 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.260 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.249 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.245 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.226 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.219 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.212 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.210 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.208 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.181 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.170 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.162 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.161 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.160 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.159 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.157 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.140 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.140 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.137 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.136 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.133 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+
+[Summary]
+  total Node events: 30848
+  CPU provider nodes: 30848
+  Memcpy events: 0
+  CPU fallback: YES or expected CPU session
+  Memcpy: no profile-visible memcpy events found
+========================================================================================================================
+ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_FP16_DECODE_ONLY_decode_2026-05-19_15-54-33.json
+
+[Provider duration]
+  TensorrtExecutionProvider                count=   896 dur=  1160.252 ms
+
+[Op count top20]
+  TRTKernel_graph_main_graph_17326251769836099463_0 896
+
+[Memcpy events]
+  count: 0
+
+[CPU provider nodes]
+  count: 0
+
+[Top all nodes]
+  dur=    60.793 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=    24.375 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=    23.608 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=    23.416 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=    21.447 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=    19.527 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.708 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.695 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.665 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.629 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.573 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.190 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.164 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.084 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.081 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.077 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.068 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.064 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     8.042 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     7.775 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     2.539 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     2.404 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.568 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.480 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.468 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.452 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.449 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.448 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.436 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.427 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+
+[Summary]
+  total Node events: 896
+  CPU provider nodes: 0
+  Memcpy events: 0
+  CPU fallback: no CPU provider node found
+  Memcpy: no profile-visible memcpy events found
+========================================================================================================================
+ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY_baseline_cpu_decode_2026-05-19_15-54-21.json
+
+[Provider duration]
+  CPUExecutionProvider                     count= 30848 dur=   675.832 ms
+
+[Op count top20]
+  Unsqueeze                      5568
+  Reshape                        4736
+  Concat                         4288
+  Gather                         4032
+  Shape                          2048
+  Slice                          1664
+  Squeeze                        1600
+  Gemm                           1536
+  Transpose                      1536
+  Add                            896
+  LayerNormalization             832
+  MatMul                         448
+  Split                          384
+  FusedMatMul                    384
+  Softmax                        384
+  FastGelu                       384
+  Cast                           64
+  Mul                            64
+
+[Memcpy events]
+  count: 0
+
+[CPU provider nodes]
+  count: 30848
+  dur=    11.574 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=    10.243 ms provider=CPUExecutionProvider           op=Gemm                 name=/m/transformer/h.5/mlp/c_proj/Gemm_kernel_time
+  dur=    10.038 ms provider=CPUExecutionProvider           op=FusedMatMul          name=/m/transformer/h.5/attn/MatMul/MatmulTransposeFusion//MatMulScaleFusion/_kernel_time
+  dur=    10.028 ms provider=CPUExecutionProvider           op=Gemm                 name=/m/transformer/h.1/mlp/c_proj/Gemm_kernel_time
+  dur=     8.010 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     6.379 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     6.191 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     5.812 ms provider=CPUExecutionProvider           op=Gemm                 name=/m/transformer/h.1/attn/c_attn/Gemm_kernel_time
+  dur=     5.673 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     5.475 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     4.026 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.904 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.817 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.703 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.541 ms provider=CPUExecutionProvider           op=Gemm                 name=/m/transformer/h.4/mlp/c_proj/Gemm_kernel_time
+  dur=     3.417 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.368 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.353 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.348 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.302 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.238 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.209 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.199 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.197 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.172 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.172 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.164 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.160 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.148 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.147 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+
+[Top all nodes]
+  dur=    11.574 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=    10.243 ms provider=CPUExecutionProvider           op=Gemm                 name=/m/transformer/h.5/mlp/c_proj/Gemm_kernel_time
+  dur=    10.038 ms provider=CPUExecutionProvider           op=FusedMatMul          name=/m/transformer/h.5/attn/MatMul/MatmulTransposeFusion//MatMulScaleFusion/_kernel_time
+  dur=    10.028 ms provider=CPUExecutionProvider           op=Gemm                 name=/m/transformer/h.1/mlp/c_proj/Gemm_kernel_time
+  dur=     8.010 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     6.379 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     6.191 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     5.812 ms provider=CPUExecutionProvider           op=Gemm                 name=/m/transformer/h.1/attn/c_attn/Gemm_kernel_time
+  dur=     5.673 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     5.475 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     4.026 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.904 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.817 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.703 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.541 ms provider=CPUExecutionProvider           op=Gemm                 name=/m/transformer/h.4/mlp/c_proj/Gemm_kernel_time
+  dur=     3.417 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.368 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.353 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.348 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.302 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.238 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.209 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.199 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.197 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.172 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.172 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.164 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.160 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.148 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.147 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+
+[Summary]
+  total Node events: 30848
+  CPU provider nodes: 30848
+  Memcpy events: 0
+  CPU fallback: YES or expected CPU session
+  Memcpy: no profile-visible memcpy events found
+========================================================================================================================
+ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_FP32_DECODE_ONLY_decode_2026-05-19_15-54-09.json
+
+[Provider duration]
+  TensorrtExecutionProvider                count=   896 dur=  1472.834 ms
+
+[Op count top20]
+  TRTKernel_graph_main_graph_17326251769836099463_0 896
+
+[Memcpy events]
+  count: 0
+
+[CPU provider nodes]
+  count: 0
+
+[Top all nodes]
+  dur=    36.985 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=    36.370 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=    36.211 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=    34.943 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=    31.627 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     3.793 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     2.908 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     2.029 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.997 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.976 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.955 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.931 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.916 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.872 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.866 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.852 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.850 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.793 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.792 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.790 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.784 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.779 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.769 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.756 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.750 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.748 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.739 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.733 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.731 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+  dur=     1.731 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_17326251769836099463_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_17326251769836099463_0_0_kernel_time
+
+[Summary]
+  total Node events: 896
+  CPU provider nodes: 0
+  Memcpy events: 0
+  CPU fallback: no CPU provider node found
+  Memcpy: no profile-visible memcpy events found
+========================================================================================================================
+ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY_baseline_cpu_decode_2026-05-19_15-55-04.json
+
+[Provider duration]
+  CPUExecutionProvider                     count= 38720 dur=   760.549 ms
+
+[Op count top20]
+  Unsqueeze                      5568
+  Reshape                        4736
+  Concat                         4288
+  Gather                         4032
+  Cast                           3328
+  Shape                          2048
+  Add                            1664
+  Slice                          1664
+  Squeeze                        1600
+  Mul                            1600
+  Gemm                           1536
+  Transpose                      1536
+  LayerNormalization             832
+  Div                            768
+  MatMul                         448
+  Split                          384
+  FusedMatMul                    384
+  ReduceMax                      384
+  Sub                            384
+  Exp                            384
+
+[Memcpy events]
+  count: 0
+
+[CPU provider nodes]
+  count: 38720
+  dur=     8.342 ms provider=CPUExecutionProvider           op=Gemm                 name=/m/transformer/h.1/attn/c_attn/Gemm_kernel_time
+  dur=     7.866 ms provider=CPUExecutionProvider           op=Concat               name=/m/transformer/h.3/attn/Concat_4_kernel_time
+  dur=     6.540 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     6.391 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     4.398 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     4.149 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.825 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.658 ms provider=CPUExecutionProvider           op=Gemm                 name=/m/transformer/h.2/mlp/c_fc/Gemm_kernel_time
+  dur=     3.505 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.490 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.388 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.374 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.367 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.357 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.342 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.301 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.300 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.228 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.209 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.208 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.202 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.199 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.194 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.192 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.181 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.169 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.169 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.147 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.141 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.134 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+
+[Top all nodes]
+  dur=     8.342 ms provider=CPUExecutionProvider           op=Gemm                 name=/m/transformer/h.1/attn/c_attn/Gemm_kernel_time
+  dur=     7.866 ms provider=CPUExecutionProvider           op=Concat               name=/m/transformer/h.3/attn/Concat_4_kernel_time
+  dur=     6.540 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     6.391 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     4.398 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     4.149 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.825 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.658 ms provider=CPUExecutionProvider           op=Gemm                 name=/m/transformer/h.2/mlp/c_fc/Gemm_kernel_time
+  dur=     3.505 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.490 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.388 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.374 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.367 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.357 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.342 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.301 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.300 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.228 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.209 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.208 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.202 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.199 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.194 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.192 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.181 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.169 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.169 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.147 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.141 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+  dur=     3.134 ms provider=CPUExecutionProvider           op=MatMul               name=/m/lm_head/MatMul_kernel_time
+
+[Summary]
+  total Node events: 38720
+  CPU provider nodes: 38720
+  Memcpy events: 0
+  CPU fallback: YES or expected CPU session
+  Memcpy: no profile-visible memcpy events found
+========================================================================================================================
+ort_profile_FP32_PREFILL_CUDA_DECODE_TRT_MIXED_FP16_KEEP_SENSITIVE_FP32_DECODE_ONLY_decode_2026-05-19_15-54-57.json
+
+[Provider duration]
+  TensorrtExecutionProvider                count=   896 dur=  3980.970 ms
+
+[Op count top20]
+  TRTKernel_graph_main_graph_8930964325387288221_0 896
+
+[Memcpy events]
+  count: 0
+
+[CPU provider nodes]
+  count: 0
+
+[Top all nodes]
+  dur=  2611.234 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=    24.750 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=    23.531 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=    22.049 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     7.783 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.558 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.505 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.502 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.447 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.431 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.423 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.333 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.332 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.142 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.096 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.087 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.053 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.027 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.013 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.012 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.005 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     2.003 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     1.997 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     1.982 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     1.980 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     1.968 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     1.957 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     1.941 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     1.936 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+  dur=     1.935 ms provider=TensorrtExecutionProvider      op=TRTKernel_graph_main_graph_8930964325387288221_0 name=TensorrtExecutionProvider_TRTKernel_graph_main_graph_8930964325387288221_0_0_kernel_time
+
+[Summary]
+  total Node events: 896
+  CPU provider nodes: 0
+  Memcpy events: 0
+  CPU fallback: no CPU provider node found
+  Memcpy: no profile-visible memcpy events found

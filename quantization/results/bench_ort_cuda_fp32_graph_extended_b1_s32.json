@@ -1,0 +1,74 @@
+{
+  "framework": "onnxruntime",
+  "model_path": "./hf_models/distilgpt2",
+  "onnx_path": "./quantization/results/distilgpt2_forward_fp32.onnx",
+  "precision_for_torch_reference": "fp32",
+  "prompt": "Hello, I am testing ONNX vs PyTorch forward inference.",
+  "batch_size": 1,
+  "seq_len": 32,
+  "warmup_runs": 5,
+  "test_runs": 20,
+  "torch_version": "2.10.0+cu128",
+  "onnxruntime_version": "1.23.2",
+  "cuda_available": true,
+  "status": "ok",
+  "available_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "requested_provider": "cuda",
+  "session_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "graph_opt_level": "extended",
+  "use_io_binding": false,
+  "include_output_copy_in_latency": false,
+  "avg_latency_sec": 0.003059145400061425,
+  "min_latency_sec": 0.002866282000013598,
+  "max_latency_sec": 0.004608896000263485,
+  "avg_latency_ms": 3.059145400061425,
+  "min_latency_ms": 2.866282000013598,
+  "max_latency_ms": 4.608896000263485,
+  "throughput_samples_per_sec": 326.8886794265878,
+  "comparison": {
+    "torch_shape": [
+      1,
+      32,
+      50257
+    ],
+    "onnx_shape": [
+      1,
+      32,
+      50257
+    ],
+    "max_abs_diff": 0.0465087890625,
+    "mean_abs_diff": 0.009089535102248192,
+    "allclose": true,
+    "torch_last_token_logits_sample": [
+      -56.525047302246094,
+      -50.915611267089844,
+      -52.803672790527344,
+      -53.471710205078125,
+      -55.90566635131836,
+      -56.13407897949219,
+      -53.33973693847656,
+      -51.38652801513672,
+      -56.127201080322266,
+      -52.573482513427734
+    ],
+    "onnx_last_token_logits_sample": [
+      -56.52348709106445,
+      -50.90707015991211,
+      -52.80781555175781,
+      -53.458309173583984,
+      -55.91283416748047,
+      -56.1337776184082,
+      -53.33016586303711,
+      -51.39142608642578,
+      -56.11210632324219,
+      -52.57173156738281
+    ]
+  }
+}

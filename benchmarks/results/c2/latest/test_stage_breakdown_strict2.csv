@@ -1,0 +1,2 @@
+batch_size,seq_len,max_new_tokens,v1_prefill_ms,v1_decode_ms,v1_total_ms,v2_prefill_ms,v2_decode_ms,v2_total_ms,sum_v1_prefill_decode_ms,sum_v2_prefill_decode_ms,speedup_total_v2_vs_v1,speedup_prefill_v2_vs_v1,speedup_decode_v2_vs_v1
+1,32,8,1.737864666817283,11.051624333049404,8.348844667125377,2.537597999738258,6.963701666488002,8.550252666585342,12.789488999866686,9.50129966622626,0.9764442049476416,0.6848463259336334,1.587032998015129

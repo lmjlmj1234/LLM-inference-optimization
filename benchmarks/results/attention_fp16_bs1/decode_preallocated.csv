@@ -1,0 +1,7 @@
+impl,bs,heads,hdim,seq,decode_steps,dtype,decode_prealloc_ms,final_kv_cache_mb,final_score_step_mb,final_out_step_mb
+manual,1,8,64,128,64,float16,7.634,0.375,0.00293,0.000977
+sdpa,1,8,64,128,64,float16,5.175,0.375,0.00293,0.000977
+manual,1,8,64,256,64,float16,7.369,0.625,0.004883,0.000977
+sdpa,1,8,64,256,64,float16,5.079,0.625,0.004883,0.000977
+manual,1,8,64,512,64,float16,7.231,1.125,0.008789,0.000977
+sdpa,1,8,64,512,64,float16,4.623,1.125,0.008789,0.000977

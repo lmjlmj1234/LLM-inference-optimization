@@ -1,0 +1,2 @@
+run_id,dtype,batch_size,seq_len,max_new_tokens,hidden_size,num_layers,num_heads,vocab_size,prefill_latency_s,decode_latency_s,tokens_per_s,tpot_s_per_token,peak_mem_allocated_mb,peak_mem_reserved_mb,output_shape
+20260423_163217_fp16_bs1_seq32_nt4_h256_L2_H4_smoke_test,fp16,1,32,4,256,2,4,32000,0.003368916501131025,0.008155130499289953,490.4887788550128,0.0020387826248224883,48.619384765625,58.0,"[1, 36]"
